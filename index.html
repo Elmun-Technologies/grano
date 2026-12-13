@@ -600,7 +600,7 @@ const CFG = {
   webhook: "https://script.google.com/macros/s/AKfycbwT0yc7qtAFm782OhmaM3LOe7C5JgAPNFG9esHiUfLH3LD-m1Q2M9ItyLUyCFaNKG4Q/exec",        // Google Apps Script / CRM URL — lid JSON ko'rinishida POST qilinadi
   tgBotToken: "",     // ixtiyoriy: Telegram bot token
   tgChatId: "",       // ixtiyoriy: Telegram guruh ID
-  fbPixel: "",        // ixtiyoriy: Facebook Pixel ID — yuborilganda "Lead" hodisasi
+  fbPixel: "1867616334392002",  // Grano Elite Pixel (Grano Uz Ads) — PageView, Lead va boshqa hodisalar
   thanksUrl: "",      // ixtiyoriy: yuborilgandan keyingi sahifa
   offerUntil: "",     // ixtiyoriy: aksiya tugash sanasi, masalan "2026-12-31"
   defaultLang: "",    // "uz" yoki "ru" — bo'sh bo'lsa telefon tiliga qarab tanlanadi. Havolada ?lang=ru ustun turadi
@@ -752,12 +752,18 @@ const device = () => {
   return `${kind} (${[os, app].filter(Boolean).join(", ")})`;
 };
 
-/* Facebook / Instagram Pixel */
+/* Facebook / Instagram Pixel — sahifa yuklangach (tezlikka ta'sir qilmasin), hodisalar navbatda kutadi */
 if (CFG.fbPixel) {
-  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  const f = window, n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+  f._fbq = n; n.push = n; n.loaded = true; n.version = "2.0"; n.queue = [];
   fbq("init", CFG.fbPixel); fbq("track", "PageView");
+  const loadPx = () => { const t = document.createElement("script"); t.async = true; t.src = "https://connect.facebook.net/en_US/fbevents.js"; document.head.appendChild(t); };
+  const later = () => ("requestIdleCallback" in window ? requestIdleCallback(loadPx, { timeout: 1500 }) : setTimeout(loadPx, 300));
+  document.readyState === "complete" ? later() : addEventListener("load", later, { once: true });
 }
+const cookie = k => (document.cookie.match("(?:^|; )" + k + "=([^;]*)") || [])[1] || "";
 function track(ev, data) { try { if (window.fbq) fbq("trackCustom", ev, data || {}); } catch (e) {} }
+document.addEventListener("click", e => { const a = e.target.closest('a[href^="tel:"], a[href*="t.me/"]'); if (a) try { if (window.fbq) fbq("track", "Contact", { method: a.href.startsWith("tel:") ? "phone" : "telegram" }); } catch (x) {} });
 
 /* ---------- TAQQOSLASH slayderi ---------- */
 {
@@ -980,14 +986,15 @@ box.addEventListener("submit", async e => {
     form: openSrc, page: location.href.split("#")[0].split("?")[0],
     source: [utm.utm_source, utm.utm_campaign].filter(Boolean).join(" / "), ...utm,
     utm, url: land.url, referrer: land.ref, device: device(), screen: `${screen.width}x${screen.height}`,
-    secs: Math.round((Date.now() - land.t0) / 1000), videos: seenV.join("; "), tz: Intl.DateTimeFormat().resolvedOptions().timeZone || ""
+    secs: Math.round((Date.now() - land.t0) / 1000), event_id: "lead-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+    fbp: cookie("_fbp"), fbc: cookie("_fbc") || (utm.fbclid ? "fb.1." + land.t0 + "." + utm.fbclid : ""), videos: seenV.join("; "), tz: Intl.DateTimeFormat().resolvedOptions().timeZone || ""
   };
   busy = true; btn.disabled = true; const label = btn.innerHTML; btn.textContent = t.sending;
   try {
     if (configured) await send(lead);
     S.name = nm; S.phone = fmt(digits); S.sent = true; save();
     ls.set("grano_lead", "1"); sentEver = true;
-    try { if (window.fbq) fbq("track", "Lead", { content_name: "Grano Hydrogen", content_category: region, lang }); } catch (x) {}
+    try { if (window.fbq) fbq("track", "Lead", { content_name: "Grano Hydrogen", content_category: region, lang }, { eventID: lead.event_id }); } catch (x) {}
     busy = false;
     render(true);
     $("#m-title").textContent = T().mSent;
