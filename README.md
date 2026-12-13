@@ -93,10 +93,21 @@ Token faqat skript sozlamalarida yashirin turadi. Har bir lid avval Google jadva
 Kodni keyin o'zgartirsangiz: **Начать развертывание → Управление развертываниями → ✏ → Версия: Новая версия**. Havola o'zgarmaydi.
 
 ### 5.3. amoCRM'da lid qanday ko'rinadi
-- **Неразобранное** bo'limiga tushadi: ism, telefon, teglar (`Sayt`, `Grano Hydrogen`, `UZ`/`RU`, reklama manbasi).
-- Izohda: hudud, oiladagi odamlar soni, sotib olish maqsadi, til, reklama manbasi, vaqt.
+- **Неразобранное** bo'limiga tushadi. Nomi: `Grano Hydrogen | Sayt — Ism (Hudud)`.
+- Teglar: `target` (reklamadan kelgan bo'lsa), `Sayt`, `Grano Hydrogen`, `UZ`/`RU`, joylashuv (masalan `Instagram_Reels`).
+- Bitim maydonlari avtomatik to'ldiriladi (nomi bo'yicha topiladi): **Viloyat**, **Manba**, **Mahsulot**, **Manzil**. Mos qiymat topilmasa, maydon bo'sh qoladi, lid baribir tushadi.
+- Izohda: ISBOT (Toshkent vaqti), manba kanali, ism, telefon, hudud, oila, maqsad, til, bosilgan tugma, ko'rgan videolari, saytda o'tkazgan vaqti, barcha reklama parametrlari (utm_*, utm_id, adset_id, ad_id, placement, fbclid), sahifa, to'liq URL, qayerdan o'tgani va qurilma (masalan `Mobil (iPhone, Instagram)`).
 - Bir xil raqamdan 2 daqiqa ichida qayta yuborilgan ariza takror ochilmaydi.
 - amoCRM javob bermasa, skript 3 marta urinadi; baribir o'tmasa, lid skript egasining Gmail'iga xat bo'lib keladi.
+
+### 5.4. Reklamada "URL parametrlari"
+Facebook Ads Manager → reklama (Ad) darajasi → **Отслеживание / Tracking → Параметры URL / URL parameters** maydoniga:
+
+```
+utm_source=facebook&utm_medium=paid_social&utm_campaign={{campaign.name}}&utm_content={{ad.name}}&utm_term={{adset.name}}&utm_id={{campaign.id}}&adset_id={{adset.id}}&ad_id={{ad.id}}&placement={{placement}}
+```
+
+Shunda har bir lidda qaysi kampaniya, guruh, reklama va joylashuvdan kelgani ko'rinadi.
 
 ## 7. Rasmlar va shrift
 Barcha rasmlar `img/` papkasida, Grano materiallaridan olingan. Har bir rasmning yengil WebP nusxasi bor, brauzer o'zi mosini tanlaydi:

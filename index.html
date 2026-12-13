@@ -734,10 +734,23 @@ const cdDraw = () => {
 };
 onLang.push(cdDraw);
 
-/* UTM / fbclid */
+/* Reklama ma'lumotlari: barcha URL parametrlari, kirish sahifasi, referrer, kirish vaqti */
 const utm = {};
-["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid"].forEach(k => { if (qs.get(k)) utm[k] = qs.get(k); });
-try { if (Object.keys(utm).length) sessionStorage.setItem("grano_utm", JSON.stringify(utm)); else Object.assign(utm, JSON.parse(sessionStorage.getItem("grano_utm") || "{}")); } catch (e) {}
+qs.forEach((v, k) => { if (v && k !== "lang" && Object.keys(utm).length < 30) utm[k] = v.slice(0, 500); });
+let land = { url: location.href.split("#")[0], ref: document.referrer || "", t0: Date.now() };
+try {
+  const old = JSON.parse(sessionStorage.getItem("grano_land") || "null");
+  if (Object.keys(utm).length || !old) sessionStorage.setItem("grano_land", JSON.stringify({ ...land, utm }));
+  else { land = old; Object.assign(utm, old.utm || {}); }
+} catch (e) {}
+const seenV = [];
+const device = () => {
+  const u = navigator.userAgent;
+  const os = /iPhone/.test(u) ? "iPhone" : /iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? "iPad" : /Android/.test(u) ? "Android" : /Windows/.test(u) ? "Windows" : /Mac/.test(u) ? "Mac" : /Linux/.test(u) ? "Linux" : "";
+  const app = /Instagram/.test(u) ? "Instagram" : /FBAN|FBAV|FB_IAB/.test(u) ? "Facebook" : /Telegram/.test(u) ? "Telegram" : /YaBrowser/.test(u) ? "Yandex" : /Edg\//.test(u) ? "Edge" : /OPR\//.test(u) ? "Opera" : /Firefox|FxiOS/.test(u) ? "Firefox" : /Chrome|CriOS/.test(u) ? "Chrome" : /Safari/.test(u) ? "Safari" : "";
+  const kind = /iPad|Tablet/.test(u) || os === "iPad" ? "Planshet" : /Mobi|iPhone|Android/.test(u) ? "Mobil" : "Kompyuter";
+  return `${kind} (${[os, app].filter(Boolean).join(", ")})`;
+};
 
 /* Facebook / Instagram Pixel */
 if (CFG.fbPixel) {
@@ -812,7 +825,7 @@ function track(ev, data) { try { if (window.fbq) fbq("trackCustom", ev, data || 
       fr.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="${esc(ttl(v) || "Video")}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
       $(".vt", vm).textContent = ttl(v); $(".vf a", vm).href = v.short ? `https://youtube.com/shorts/${v.id}` : `https://youtu.be/${v.id}`;
       vm.classList.add("on"); document.body.style.overflow = "hidden"; $("[data-vclose]", vm).focus();
-      track("VideoOpen", { id: v.id });
+      track("VideoOpen", { id: v.id }); if (!seenV.includes(v.title || v.id)) seenV.push(v.title || v.id);
     });
     vm.addEventListener("click", e => { if (e.target === vm || e.target.classList.contains("vwrap") || e.target.closest("[data-vclose]")) closeV(); });
     addEventListener("keydown", e => { if (e.key === "Escape" && vm.classList.contains("on")) closeV(); });
@@ -965,7 +978,9 @@ box.addEventListener("submit", async e => {
     time: `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())} ${p2(d.getHours())}:${p2(d.getMinutes())}`,
     name: nm, phone: "+998" + digits, region, family, goal, lang,
     form: openSrc, page: location.href.split("#")[0].split("?")[0],
-    source: [utm.utm_source, utm.utm_campaign].filter(Boolean).join(" / "), ...utm
+    source: [utm.utm_source, utm.utm_campaign].filter(Boolean).join(" / "), ...utm,
+    utm, url: land.url, referrer: land.ref, device: device(), screen: `${screen.width}x${screen.height}`,
+    secs: Math.round((Date.now() - land.t0) / 1000), videos: seenV.join("; "), tz: Intl.DateTimeFormat().resolvedOptions().timeZone || ""
   };
   busy = true; btn.disabled = true; const label = btn.innerHTML; btn.textContent = t.sending;
   try {
