@@ -86,7 +86,7 @@ header nav{display:flex;gap:2px;margin-left:auto}
 header nav a{text-decoration:none;font-size:15px;font-weight:500;padding:9px 13px;border-radius:999px;white-space:nowrap}
 header nav a:hover{background:#fff}
 .tel{font-weight:600;text-decoration:none;white-space:nowrap;font-size:15px}
-.lng{display:flex;padding:3px;border-radius:999px;background:#fff;flex:none}
+.lng{display:flex;padding:3px;border-radius:999px;background:#fff;flex:none;margin-left:auto}
 .lng button{border:0;background:none;min-width:42px;height:38px;border-radius:999px;font:600 14px Onest,sans-serif;color:var(--mute);cursor:pointer;padding:0 10px}
 .lng button[aria-pressed=true]{background:var(--ink);color:#fff}
 @media(max-width:1180px){header nav{display:none}.lng{margin-left:auto}}
@@ -97,7 +97,7 @@ header nav a:hover{background:#fff}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:10px}
-.htx{display:flex;flex-direction:column}
+.htx{display:flex;flex-direction:column;justify-content:center}
 .hero h1{margin:24px 0 18px}
 .hero h1 .hl{background:linear-gradient(transparent 62%,var(--sky) 62%,var(--sky) 92%,transparent 92%);padding:0 .04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .hero .lead{font-size:clamp(16px,1.4vw,19px);color:var(--mute);max-width:560px}
@@ -382,25 +382,12 @@ footer .page{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <symbol id="i-tel" viewBox="0 0 18 18"><path d="M5 2h2.5l1.2 3.4-1.6 1.2a8 8 0 0 0 4.3 4.3l1.2-1.6L16 10.5V13a2 2 0 0 1-2 2A12 12 0 0 1 3 4a2 2 0 0 1 2-2Z" fill="currentColor"/></symbol>
 </svg>
 
-<div class="ann" role="note">
-  <div class="page">
-    <span data-i="ann"><b>Bepul o'rnatish</b> va <b>bo'lib to'lash</b> — Grano Hydrogen uchun</span>
-    <span class="cd js-cd" hidden></span>
-    <a href="#" data-open data-src="ann" data-i="annL">Narxini bilish →</a>
-  </div>
-</div>
-
 <header>
   <div class="page">
     <a class="logo" href="#top">
       <svg width="74" height="8" viewBox="0 0 74 8" aria-hidden="true"><path d="M2 5c10-5 22-5 34-1s24 3 36-1" fill="none" stroke="#8fd6f7" stroke-width="2" stroke-linecap="round"/></svg>
       <b>GRANO</b><small>AQUA ORIGO</small>
     </a>
-    <nav>
-      <a href="#sharhlar" data-i="n1">Sharhlar</a>
-      <a href="#nima" data-i="n2">Vodorodli suv</a>
-      <a href="#mahsulot" data-i="n4">Mahsulot</a>
-    </nav>
     <div class="lng" role="group" aria-label="Til / Язык"><button type="button" data-lang="uz" aria-pressed="true">UZ</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></div>
     <a class="tel js-tel" href="#" hidden></a>
     <a class="hcl js-tel5" href="#" data-ia="aria-label:call" aria-label="Qo'ng'iroq qilish" hidden><svg width="18" height="18"><use href="#i-tel"/></svg></a>
@@ -414,20 +401,12 @@ footer .page{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section class="hero">
   <div class="pn htx">
     <h1 data-i="h1">Uyingizda vodorodli suv. <span class="hl">O'rnatish&nbsp;— bepul.</span></h1>
-    <p class="lead" data-i="hLead">Kran suvini 5 bosqichda 95% gacha tozalab, molekulyar vodorod (H₂) bilan boyitadigan filtr. Oshxona moykasi tagiga o'rnatiladi.</p>
+    <p class="lead" data-i="hLead">Suvni 95% gacha tozalab, vodorod bilan boyitadigan filtr. Bo'lib to'lash mumkin.</p>
 
     <div class="cta">
       <a class="btn xl gl" id="hcta" href="#" data-open data-src="hero"><span data-i="cta">Narxini bilish</span><span class="ar"><svg><use href="#i-ar"/></svg></span></a>
-      <p class="micro" data-i="micro"><b>4 ta savol · 30 soniya</b><br>Hech qanday majburiyat yo'q</p>
     </div>
 
-    <p class="hcall js-hcall" hidden><span data-i="orCall">yoki hoziroq qo'ng'iroq qiling:</span> <a class="js-tel4" href="#"></a></p>
-
-    <div class="proof">
-      <span data-i="p1"><b>35 000+</b> mamnun mijoz</span>
-      <span data-i="p2"><b>2018</b> yildan beri</span>
-      <span data-i="p4"><b>12 oy</b> kafolat</span>
-    </div>
   </div>
 
   <div class="vis">
@@ -445,7 +424,7 @@ footer .page{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <!-- REVIEWS -->
 <section class="pn sec" id="sharhlar">
   <div class="rvh">
-    <div><h2 data-i="rvT">Grano haqida mijozlar va blogerlar</h2><p data-i="rvP">Grano filtrlari o'rnatilgan oilalar va taniqli blogerlar o'z tajribasini videoda aytib berishgan.</p></div>
+    <div><h2 data-i="rvT">Blogerlar Grano'ni tanladi</h2><p data-i="rvP">Videoni bosing — shu yerning o'zida ochiladi.</p></div>
     <div class="arws js-arws" hidden><button type="button" data-dir="-1" aria-label="←"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-dir="1" aria-label="→"><svg width="16" height="16" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </div>
   <div class="vids js-vids" hidden></div>
@@ -571,7 +550,7 @@ footer .page{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <a class="js-tg" href="#" hidden><svg width="18" height="18" viewBox="0 0 18 18"><path d="M16 3 1.8 8.4c-.9.4-.9 1 0 1.2l3.6 1.1 1.4 4.3c.2.5.4.6.8.2l2-1.9 3.8 2.8c.7.4 1.2.2 1.4-.7L17 4.1c.2-1-.4-1.4-1-1.1ZM6.2 10.4 13 6.1l-5.3 5-.2 2.5Z" fill="#8fd6f7"/></svg>Telegram</a>
       </div>
     </div>
-    <div class="fcta"><a class="btn xl sk" href="#" data-open data-src="final"><span data-i="cta">Narxini bilish</span><span class="ar"><svg><use href="#i-ar"/></svg></span></a><p class="micro" data-i="ofM">4 ta savol · 30 soniya</p></div>
+    <div class="fcta"><a class="btn xl sk" href="#" data-open data-src="final"><span data-i="cta">Narxini bilish</span><span class="ar"><svg><use href="#i-ar"/></svg></span></a></div>
   </div>
 </section>
 
@@ -626,10 +605,19 @@ const CFG = {
   offerUntil: "",     // ixtiyoriy: aksiya tugash sanasi, masalan "2026-12-31"
   defaultLang: "",    // "uz" yoki "ru" — bo'sh bo'lsa telefon tiliga qarab tanlanadi. Havolada ?lang=ru ustun turadi
   /* Sharh videolari — YouTube havolasini qo'ying (Shorts yoki oddiy video).
-     kind: "review" (mijoz sharhi) | "blogger" (bloger) | "install" (o'rnatish)
-     title — o'zbekcha, title_ru — ruscha sarlavha (ixtiyoriy) */
+     kind: "review" (mijoz sharhi) | "blogger" (bloger) | "install" (o'rnatish) | "product" (mahsulot)
+     title — o'zbekcha, title_ru — ruscha sarlavha (ixtiyoriy)
+     thumb — ixtiyoriy oblozhka fayli (img/v/ID.webp). Bo'lmasa YouTube oblozhkasi olinadi */
   videos: [
-    // { url: "https://youtube.com/shorts/XXXXXXXXXXX", kind: "review", title: "Toshkentdagi oila", title_ru: "Семья из Ташкента" },
+    { url: "https://youtube.com/shorts/L7zejFUp0Ks", kind: "blogger", title: "Xuvaydo Jumayeva", title_ru: "Хувайдо Жумаева", thumb: "img/v/L7zejFUp0Ks.webp" },
+    { url: "https://youtube.com/shorts/w-owmtkGYjo", kind: "blogger", title: "Abror G'ulomov", title_ru: "Аброр Гулямов", thumb: "img/v/w-owmtkGYjo.webp" },
+    { url: "https://youtube.com/shorts/iMJ7RSpLSrU", kind: "blogger", title: "Aktrisa Jayrona", title_ru: "Актриса Жайрона", thumb: "img/v/iMJ7RSpLSrU.webp" },
+    { url: "https://youtube.com/shorts/efaKHT3GuJw", kind: "product", title: "Grano Hydrogen moyka tagida", title_ru: "Grano Hydrogen под мойкой", thumb: "img/v/efaKHT3GuJw.webp" },
+    { url: "https://youtube.com/shorts/HEiTgGZhT8w", kind: "blogger", title: "Manzura", title_ru: "Манзура", thumb: "img/v/HEiTgGZhT8w.webp" },
+    { url: "https://youtube.com/shorts/TeCzy_G0CVQ", kind: "blogger", title: "Dilniyoz G'afforov", title_ru: "Дилниёз Гаффоров", thumb: "img/v/TeCzy_G0CVQ.webp" },
+    { url: "https://youtube.com/shorts/gDD0hX42wmg", kind: "blogger", title: "Kamila Lolo", title_ru: "Камила Лоло", thumb: "img/v/gDD0hX42wmg.webp" },
+    { url: "https://youtube.com/shorts/2KSFslo7rbs", kind: "install", title: "O'rnatish jarayoni", title_ru: "Процесс установки", thumb: "img/v/2KSFslo7rbs.webp" },
+    { url: "https://youtube.com/shorts/IuB6SKfAZps", kind: "install", title: "Yangi uyga — yangi filtr", title_ru: "Новый фильтр в новый дом", thumb: "img/v/IuB6SKfAZps.webp" },
   ]
 };
 /* =============================================== */
@@ -649,7 +637,7 @@ const TX = {
     demo: "Namuna rejimi: yuborish manzili hali sozlanmagan, lid hech qayerga ketmadi.", reset: "Boshqa raqamdan so'rov qoldirish",
     mTitle: "Narxini bilish — 4 ta savol", mSent: "So'rovingiz qabul qilingan", mExit: "Ketishdan oldin — narxni bilib oling",
     cd1: "· bugun oxirgi kun", cdN: n => `· aksiya tugashiga ${n} kun qoldi`,
-    kind: { review: "Mijoz sharhi", blogger: "Bloger", install: "O'rnatish" }, more: "Barcha videolar YouTube kanalimizda"
+    kind: { review: "Mijoz sharhi", blogger: "Bloger", install: "O'rnatish", product: "Mahsulot" }
   },
   ru: {
     region: ["Ташкент (город)","Ташкентская область","Андижан","Бухара","Фергана","Джизак","Наманган","Навои","Кашкадарья","Каракалпакстан","Самарканд","Сырдарья","Сурхандарья","Хорезм"],
@@ -664,18 +652,18 @@ const TX = {
     demo: "Демо-режим: адрес отправки ещё не настроен, заявка никуда не ушла.", reset: "Оставить заявку с другого номера",
     mTitle: "Узнать цену — 4 вопроса", mSent: "Заявка уже принята", mExit: "Перед уходом — узнайте цену",
     cd1: "· сегодня последний день акции", cdN: n => `· до конца акции ${n} дн.`,
-    kind: { review: "Отзыв клиента", blogger: "Блогер", install: "Установка" }, more: "Все видео на нашем YouTube-канале"
+    kind: { review: "Отзыв клиента", blogger: "Блогер", install: "Установка", product: "Продукт" }
   }
 };
 const RU = {
   ann: "<b>Бесплатная установка</b> и <b>рассрочка</b> — на Grano Hydrogen", annL: "Узнать цену →",
   n1: "Отзывы", n2: "Водородная вода",  n4: "Продукт",  cta: "Узнать цену",
   h1: 'Водородная вода у вас дома. <span class="hl">Установка&nbsp;— бесплатно.</span>',
-  hLead: "Фильтр очищает воду из-под крана в 5 ступеней до 95% и насыщает её молекулярным водородом (H₂). Устанавливается под кухонную мойку.",
+  hLead: "Фильтр очищает воду до 95% и насыщает её водородом. Можно в рассрочку.",
   micro: "<b>4 вопроса · 30 секунд</b><br>Без каких-либо обязательств",
   o1: "Бесплатная установка",  o2: "Рассрочка",  o3: "Гарантия 12 месяцев",
   p1: "<b>35 000+</b> довольных клиентов", p2: "<b>С 2018</b> года на рынке", p4: "<b>12 мес.</b> гарантии",
-  rvT: "Клиенты и блогеры о Grano", rvP: "Семьи, у которых стоят фильтры Grano, и известные блогеры делятся своим опытом на видео.",
+  rvT: "Блогеры выбирают Grano", rvP: "Нажмите на видео — оно откроется прямо здесь.",
   ytT: "Отзывы клиентов и процесс установки — на видео", ytP: "Семьи с фильтрами Grano рассказывают о своём опыте. Смотрите всё на нашем YouTube-канале.", ytB: "Смотреть видео", ytOpen: "Открыть в YouTube ↗",
       orCall: "или позвоните прямо сейчас:",
   baT: "Посмотрите на разницу", baP: "Сдвиньте линию: слева обычная вода из-под крана, справа — вода после Grano Hydrogen.",
@@ -731,8 +719,7 @@ $$("[data-lang]").forEach(b => b.addEventListener("click", () => { if (b.dataset
 const pretty = d => d.replace(/^998(\d{2})(\d{3})(\d{2})(\d{2})$/, "+998 $1 $2 $3 $4");
 const telDigits = CFG.phone.replace(/\D/g, "");
 if (telDigits) {
-  $(".js-hcall").hidden = false; $(".js-tel4").textContent = pretty(telDigits);
-  [".js-tel", ".js-tel2", ".js-tel3", ".js-tel4", ".js-tel5"].forEach(s => { const a = $(s); a.href = "tel:+" + telDigits; a.hidden = false; });
+  [".js-tel", ".js-tel2", ".js-tel3", ".js-tel5"].forEach(s => { const a = $(s); if (a) { a.href = "tel:+" + telDigits; a.hidden = false; } });
   $(".js-tel").textContent = pretty(telDigits); $(".js-tel2 span").textContent = pretty(telDigits); $(".js-foot").textContent = pretty(telDigits);
 }
 if (CFG.telegram) $$(".js-tg").forEach(a => { a.href = CFG.telegram; a.hidden = false; });
@@ -741,7 +728,7 @@ if (CFG.youtube) $$(".js-yt").forEach(a => a.href = CFG.youtube); else $$(".js-y
 /* aksiya muddati (faqat sozlangan bo'lsa) */
 const cdEl = $(".js-cd");
 const cdDraw = () => {
-  if (!CFG.offerUntil) return;
+  if (!CFG.offerUntil || !cdEl) return;
   const left = Math.ceil((new Date(CFG.offerUntil + "T23:59:59") - new Date()) / 864e5);
   if (left > 0) { cdEl.textContent = left === 1 ? T().cd1 : T().cdN(left); cdEl.hidden = false; }
 };
@@ -808,8 +795,7 @@ function track(ev, data) { try { if (window.fbq) fbq("trackCustom", ev, data || 
     $(".js-rv").hidden = true;
     const ttl = v => (lang === "ru" && v.title_ru) ? v.title_ru : (v.title || "");
     const draw = () => {
-      wrap.innerHTML = list.map((v, i) => `<button type="button" class="vc${v.short ? "" : " wide"}" data-v="${i}"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="tg${v.kind === "blogger" ? " b" : ""}">${esc(T().kind[v.kind] || v.kind || T().kind.review)}</span><span class="pp"><svg width="22" height="22" style="color:#111"><use href="#i-play"/></svg></span><span class="tt">${esc(ttl(v))}</span></button>`).join("")
-        + (CFG.youtube ? `<a class="vc more" href="${esc(CFG.youtube)}" target="_blank" rel="noopener"><span class="pl"><svg width="24" height="24" style="color:#fff"><use href="#i-play"/></svg></span><b>${esc(T().more)} ↗</b></a>` : "");
+      wrap.innerHTML = list.map((v, i) => `<button type="button" class="vc${v.short && !v.thumb ? "" : " wide"}" data-v="${i}"><img src="${esc(v.thumb || `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`)}" alt="" width="360" height="640" loading="${i < 3 ? "eager" : "lazy"}" decoding="async" onerror="this.remove()"><span class="tg${v.kind === "blogger" ? " b" : ""}">${esc(T().kind[v.kind] || v.kind || T().kind.review)}</span><span class="pp"><svg width="22" height="22" style="color:#111"><use href="#i-play"/></svg></span><span class="tt">${esc(ttl(v))}</span></button>`).join("");
     };
     draw(); onLang.push(draw);
     wrap.hidden = false;
