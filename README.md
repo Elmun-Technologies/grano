@@ -85,7 +85,7 @@ Token faqat skript sozlamalarida yashirin turadi. Har bir lid avval Google jadva
 4. amoCRM manzilingizni eslab qoling, masalan `grano.amocrm.ru`.
 
 ### 5.2. Google Apps Script'ni sozlash
-1. Yangi Google Sheet oching, masalan `Grano lidlar`. **Kengaytmalar → Apps Script** ni bosing.
+1. https://script.google.com da yangi loyiha oching (yoki Google Sheet ichidan **Kengaytmalar → Apps Script**). Alohida loyihada birinchi lid kelganda Drive'ingizda `Grano lidlar` jadvali o'zi yaratiladi.
 2. Ochilgan oynadagi kodni to'liq o'chiring va o'rniga [`amocrm/Code.gs`](amocrm/Code.gs) faylidagi kodni qo'ying. **Saqlash** ni bosing.
 3. Chapda **⚙ Project Settings** → pastda **Script properties** → **Add script property**. Quyidagilarni qo'shing:
 

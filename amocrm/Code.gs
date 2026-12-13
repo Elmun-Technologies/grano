@@ -13,7 +13,8 @@
  *   TG_BOT_TOKEN     ixtiyoriy. Telegramga ham xabar yuborish uchun
  *   TG_CHAT_ID       ixtiyoriy.
  *
- * Har bir lid, amoCRM ishlasa ham, ishlamasa ham, avval shu jadvalga yoziladi.
+ * Har bir lid, amoCRM ishlasa ham, ishlamasa ham, avval zaxira jadvalga yoziladi
+ * (skript jadval ichida bo'lsa — o'sha jadval, alohida bo'lsa — "Grano lidlar" jadvali o'zi yaratiladi).
  * Shunda hech bir ariza yo'qolmaydi.
  */
 
@@ -40,7 +41,7 @@ function doPost(e) {
     var key = "p" + lead.phone.replace(/\D/g, "");
     if (cache.get(key)) return out_({ ok: true, dup: true });
     cache.put(key, "1", 120);
-    row = backup_(lead);
+    try { row = backup_(lead); } catch (err) { row = 0; }
   } finally {
     lock.releaseLock();
   }
@@ -167,9 +168,21 @@ function noteText_(l) {
 
 /* ---------- Zaxira jadval ---------- */
 
-function backup_(l) {
+// Skript jadval ichidan ochilgan bo'lsa — o'sha jadval. Alohida loyiha bo'lsa —
+// birinchi lidda "Grano lidlar" jadvali o'zi yaratiladi (Google Drive'ingizda).
+function sheet_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
+  if (!ss) {
+    var P = PropertiesService.getScriptProperties();
+    var id = P.getProperty("SHEET_ID");
+    if (id) ss = SpreadsheetApp.openById(id);
+    else { ss = SpreadsheetApp.create("Grano lidlar"); P.setProperty("SHEET_ID", ss.getId()); }
+  }
+  return ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
+}
+
+function backup_(l) {
+  var sh = sheet_();
   if (sh.getLastRow() === 0) { sh.appendRow(HEAD); sh.setFrozenRows(1); }
   // "'" — jadval matnni formula yoki son deb o'qib qolmasligi uchun
   var t = function (v) { return /^[=+\-@]/.test(v) ? "'" + v : v; };
@@ -179,8 +192,8 @@ function backup_(l) {
 }
 
 function mark_(row, status) {
-  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
-  if (sh && row) sh.getRange(row, HEAD.length).setValue(status);
+  if (!row) return;
+  try { sheet_().getRange(row, HEAD.length).setValue(status); } catch (err) {}
 }
 
 /* ---------- Telegram (ixtiyoriy) ---------- */
