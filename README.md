@@ -29,8 +29,8 @@ Matnlar `index.html` ichida turadi:
 | `telegram`, `instagram` | `t.me/grano_uz` va `@grano__uz` havolalari |
 | `youtube` | YouTube kanal havolasi (`@doston.t.a`) |
 | `videos` | Shorts va video sharhlar ro'yxati (3-bo'limga qarang) |
-| `webhook` | Lid shu manzilga JSON ko'rinishida yuboriladi (Google Sheets, CRM, Make, Zapier) |
-| `tgBotToken` + `tgChatId` | Lidlar to'g'ridan-to'g'ri Telegram guruhga tushadi |
+| `webhook` | Apps Script veb-ilovasi manzili. Lid shu yerdan amoCRM'ga tushadi (5-bo'lim) |
+| `tgBotToken` + `tgChatId` | Ishlatmang: token sahifada ochiq ko'rinadi. Telegram'ni Apps Script orqali ulang (6-bo'lim) |
 | `fbPixel` | Facebook/Instagram Pixel ID. Forma yuborilganda `Lead` hodisasi ketadi |
 | `thanksUrl` | Ixtiyoriy: forma yuborilgandan keyin ochiladigan sahifa |
 | `offerUntil` | Ixtiyoriy: aksiya tugash sanasi (`"2026-12-31"`). Shunda tepada "aksiya tugashiga N kun qoldi" yozuvi chiqadi |
@@ -71,28 +71,55 @@ Har bir lid quyidagi maydonlar bilan yuboriladi:
 - `lang` (`uz` yoki `ru`) menejerga mijoz bilan qaysi tilda gaplashishni bildiradi.
 - `form` — forma qaysi tugmadan ochilgani: `hero`, `header`, `mbar`, `final`, `exit` va boshqalar.
 
-## 5. Lidlarni Google Sheets'ga yig'ish
-1. Yangi Google Sheet oching va 1-qatorga sarlavhalarni yozing: `Vaqt | Ism | Telefon | Til | Hudud | Oila | Maqsad | Tugma | utm_source | utm_campaign | utm_content | fbclid`. Keyin `Kengaytmalar → Apps Script` ni oching.
-2. Quyidagi kodni qo'ying:
-```js
-function doPost(e) {
-  const d = JSON.parse(e.postData.contents);
-  SpreadsheetApp.getActiveSheet().appendRow([
-    d.time, d.name, d.phone, (d.lang || "").toUpperCase(), d.region, d.family, d.goal, d.form,
-    d.utm_source || "", d.utm_campaign || "", d.utm_content || "", d.fbclid || ""
-  ]);
-  return ContentService.createTextOutput("ok");
-}
-```
-3. `Deploy → New deployment → Web app` ni tanlang, "Who has access" maydonida `Anyone` ni belgilang. Hosil bo'lgan URL'ni `webhook` ga qo'ying.
+## 5. Lidlarni amoCRM'ga tushirish
+Sayt statik (GitHub Pages), shuning uchun amoCRM tokenini sahifa kodiga qo'yib bo'lmaydi: uni har kim ko'ra oladi. Shuning uchun oraliq ko'prik ishlatiladi:
 
-## 6. Telegram guruhga lid
+**Sayt → Google Apps Script → amoCRM**
+
+Token faqat skript sozlamalarida yashirin turadi. Har bir lid avval Google jadvalga zaxira sifatida yoziladi, keyin amoCRM'ga yuboriladi. amoCRM ishlamay qolsa ham, ariza yo'qolmaydi.
+
+### 5.1. amoCRM'da token olish
+1. amoCRM → chap menyuda **amoМаркет** → yuqori o'ng burchakdagi **⋯** → **Создать интеграцию** → **Внешняя интеграция**.
+2. Nomini yozing, masalan `Sayt Grano Hydrogen`. Barcha ruxsatlarga belgi qo'ying va saqlang.
+3. Integratsiyani oching → **Ключи и доступы** → **Долгосрочный токен** → muddatni tanlang (maksimal) → **Сгенерировать**. Tokenni nusxalang. Uni hech kimga, hech qanday chatga yubormang.
+4. amoCRM manzilingizni eslab qoling, masalan `grano.amocrm.ru`.
+
+### 5.2. Google Apps Script'ni sozlash
+1. Yangi Google Sheet oching, masalan `Grano lidlar`. **Kengaytmalar → Apps Script** ni bosing.
+2. Ochilgan oynadagi kodni to'liq o'chiring va o'rniga [`amocrm/Code.gs`](amocrm/Code.gs) faylidagi kodni qo'ying. **Saqlash** ni bosing.
+3. Chapda **⚙ Project Settings** → pastda **Script properties** → **Add script property**. Quyidagilarni qo'shing:
+
+| Property | Qiymat |
+|---|---|
+| `AMO_DOMAIN` | `grano.amocrm.ru` (o'zingizniki) |
+| `AMO_TOKEN` | 5.1-qadamdagi token |
+| `AMO_PIPELINE_ID` | ixtiyoriy: qaysi voronkaga tushsin |
+| `AMO_STATUS_ID` | ixtiyoriy: voronkaning qaysi bosqichiga tushsin |
+| `AMO_USER_ID` | ixtiyoriy: mas'ul menejer ID'si |
+| `TG_BOT_TOKEN`, `TG_CHAT_ID` | ixtiyoriy: har bir lid Telegram guruhga ham tushadi (6-bo'lim) |
+
+4. Voronka va bosqich ID'larini bilish uchun: tepada funksiyalar ro'yxatidan `showPipelines` ni tanlab **Run** ni bosing. Birinchi marta Google ruxsat so'raydi: **Review permissions** → akkauntingiz → **Advanced** → **Go to … (unsafe)** → **Allow**. ID'lar pastdagi **Execution log** oynasida chiqadi.
+5. Tekshirish: `testLead` ni tanlab **Run** ni bosing. amoCRM'da "Grano Hydrogen — Test Grano" bitimi paydo bo'lishi, jadvalning `Lidlar` varag'ida esa `OK #…` yozuvi chiqishi kerak. Keyin test bitimini o'chirib yuboring.
+6. **Deploy → New deployment** → ⚙ belgisidan **Web app** ni tanlang:
+   - **Execute as:** `Me`
+   - **Who has access:** `Anyone`
+   - **Deploy** ni bosing va chiqqan **Web app URL**'ni (`https://script.google.com/macros/s/…/exec`) nusxalang.
+7. Shu URL'ni `index.html` dagi `CFG.webhook` ga qo'ying. Shundan keyin saytdagi har bir ariza amoCRM'ga tushadi.
+
+Skript kodini keyinroq o'zgartirsangiz: **Deploy → Manage deployments → ✏ → Version: New version → Deploy**. Shunda URL o'zgarmaydi.
+
+### 5.3. amoCRM'da lid qanday ko'rinadi
+- **Bitim:** `Grano Hydrogen — <Ism>`, teglar: `Sayt`, `Grano Hydrogen`, `UZ`/`RU` va reklama manbasi (masalan `instagram`).
+- **Kontakt:** ism va telefon. Shu raqamli kontakt amoCRM'da avvaldan bo'lsa, yangi kontakt ochilmaydi va bitim eski kontaktga bog'lanadi.
+- **Izoh:** hudud, oiladagi odamlar soni, sotib olish maqsadi, til, bosilgan tugma, reklama manbasi (utm) va vaqt.
+- Bir xil raqamdan 2 daqiqa ichida qayta yuborilgan ariza takroran ochilmaydi.
+- amoCRM vaqtincha javob bermasa, skript 3 marta urinib ko'radi. Baribir o'tmasa, lid jadvalda `XATO: …` belgisi bilan qoladi. Telegram ulangan bo'lsa, guruhga ham ogohlantirish keladi.
+
+## 6. Telegram guruhga ham xabar (ixtiyoriy)
 1. @BotFather orqali bot yarating va tokenni oling.
-2. Botni lidlar guruhiga qo'shing va guruhga bitta xabar yozing.
-3. `https://api.telegram.org/bot<TOKEN>/getUpdates` manzilini oching va `chat.id` ni oling (odatda `-100...` bilan boshlanadi).
-4. Tokenni `tgBotToken` ga, ID'ni `tgChatId` ga yozing.
-
-Eslatma: token sahifa kodida ochiq ko'rinib turadi. Xavfsizroq yo'li — xabarni Apps Script ichidan yuborish (`UrlFetchApp.fetch`), shunda token yashirin qoladi.
+2. Botni menejerlar guruhiga qo'shing va guruhga bitta xabar yozing.
+3. `https://api.telegram.org/bot<TOKEN>/getUpdates` manzilini oching va `chat.id` ni oling (odatda `-100…` bilan boshlanadi).
+4. Token va ID'ni sahifaga emas, Apps Script'ning **Script properties** qismiga yozing: `TG_BOT_TOKEN` va `TG_CHAT_ID`. Shunda token yashirin qoladi.
 
 ## 7. Rasmlar
 Barcha rasmlar `img/` papkasida, Grano materiallaridan olingan:

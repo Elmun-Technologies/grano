@@ -1116,7 +1116,7 @@ function go(step) { S.step = step; save(); render(true); }
 
 async function send(lead) {
   const jobs = [];
-  if (CFG.webhook) jobs.push(fetch(CFG.webhook, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(lead) }));
+  if (CFG.webhook) jobs.push(fetch(CFG.webhook, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(lead) }));
   if (CFG.tgBotToken && CFG.tgChatId) {
     const text = [
       "Yangi lid — Grano Hydrogen",
