@@ -17,11 +17,13 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" as="font" href="fonts/onest-latin.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/product.webp" type="image/webp">
 <style>
+@font-face{font-family:Onest;font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+02BB-02BC,U+2013-2014,U+2018-201D,U+2022,U+2026,U+20AC,U+2122}
+@font-face{font-family:Onest;font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/onest-cyr.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:Onest;font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/onest-sym.woff2) format("woff2");unicode-range:U+00D7,U+2082,U+2190,U+2192,U+2197,U+2212,U+2248}
 :root{color-scheme:light;--cv:#efefef;--pn:#fff;--ink:#111114;--mute:#6c6c74;--line:#e2e2e6;--sky:#8fd6f7;--sky2:#dff3fc;--sky3:#2aa8e0;--deep:#121217;--slate:#4a4966;--r:clamp(24px,3vw,40px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -50,6 +52,9 @@ p{margin:0}
 .btn.lt{background:#f2f2f4;color:var(--ink)}.btn.lt .ar{background:#fff}
 .btn.sk{background:var(--sky);color:var(--ink)}.btn.sk .ar{background:var(--ink);color:#fff}
 .btn.sm{min-height:44px;font-size:15px;padding:0 6px 0 18px;gap:10px}.btn.sm .ar{width:32px;height:32px}.btn.sm .ar svg{width:13px;height:13px}
+.btn.gl{position:relative;overflow:hidden;isolation:isolate}
+.btn.gl::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:translateX(-120%);animation:glint 4.5s ease-in-out 2s infinite;z-index:-1;pointer-events:none}
+@keyframes glint{0%{transform:translateX(-120%)}30%,100%{transform:translateX(330%)}}
 .btn.xl{min-height:66px;font-size:19px;padding:0 11px 0 30px;gap:22px}.btn.xl .ar{width:46px;height:46px}.btn.xl .ar svg{width:18px;height:18px}
 :focus-visible{outline:3px solid var(--sky3);outline-offset:3px}
 .hr{display:flex;justify-content:space-between;align-items:end;gap:14px 24px;flex-wrap:wrap;border-bottom:1.5px solid var(--line);padding-bottom:26px;margin-bottom:32px}
@@ -86,7 +91,9 @@ header nav a:hover{background:#fff}
 .lng button[aria-pressed=true]{background:var(--ink);color:#fff}
 @media(max-width:1180px){header nav{display:none}.lng{margin-left:auto}}
 @media(max-width:640px){header{padding:8px 0}.logo b{font-size:22px}.logo small{font-size:7.5px}.logo svg{width:64px}header .tel{display:none}.lng button{min-width:40px;height:36px}}
-@media(max-width:379px){header .btn{display:none}}
+.hcl{display:none}
+@media(max-width:760px){header{background:rgba(239,239,239,.97);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(max-width:640px){header .btn{display:none}.hcl:not([hidden]){display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--sky);flex:none}}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:10px}
@@ -95,35 +102,29 @@ header nav a:hover{background:#fff}
 .hero h1 .hl{background:linear-gradient(transparent 62%,var(--sky) 62%,var(--sky) 92%,transparent 92%);padding:0 .04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .hero .lead{font-size:clamp(16px,1.4vw,19px);color:var(--mute);max-width:560px}
 .cta{display:flex;align-items:center;gap:18px;margin-top:26px;flex-wrap:wrap}
-.offer{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.offer li{background:#f5f5f7;border-radius:22px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
-.offer li div{display:flex;flex-direction:column;gap:3px}
-.offer .oi{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--sky);display:grid;place-items:center;flex:none}
-.offer li:first-child{background:var(--sky)}
-.offer b{font-weight:600;font-size:16px;line-height:1.2}
-.offer .t{font-size:13.5px;color:var(--mute);line-height:1.35}
-.offer li:first-child .t{color:#264656}
-.proof{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:auto;padding-top:24px;font-size:14px;color:var(--mute)}
-.proof span,.proof a{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
-.proof b{color:var(--ink);font-weight:600}
-.proof a{color:var(--ink);font-weight:600}
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:auto;padding-top:28px;font-size:14px;line-height:1.3;color:var(--mute)}
+.proof>span{padding:0 14px;border-left:1.5px solid var(--line)}
+.proof>span:first-child{padding-left:0;border-left:0}
+.proof b{display:block;color:var(--ink);font-weight:500;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.03em;line-height:1.1;margin-bottom:3px}
 
 .vis{position:relative;border-radius:var(--r);overflow:hidden;min-height:600px;background:radial-gradient(120% 90% at 50% 62%,#ffffff 0%,#dff3fc 34%,#a9e1f9 68%,#7fcdf2 100%);isolation:isolate}
-.vis .rings{position:absolute;left:50%;top:56%;width:0;height:0}
-.vis .rings i{position:absolute;left:50%;top:50%;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);transform:translate(-50%,-50%);animation:ring 6s ease-in-out infinite}
-.vis .rings i:nth-child(1){width:300px;height:300px}
-.vis .rings i:nth-child(2){width:460px;height:460px;animation-delay:-2s;border-color:rgba(255,255,255,.5)}
-.vis .rings i:nth-child(3){width:640px;height:640px;animation-delay:-4s;border-color:rgba(255,255,255,.35)}
-@keyframes ring{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.04)}}
 .vis .prod-w{position:absolute;left:50%;top:52%;width:min(46%,290px);transform:translate(-50%,-50%);z-index:2}
-.vis .prod-w img{width:100%;height:auto;filter:drop-shadow(0 40px 40px rgba(20,60,90,.32));animation:fl 7s ease-in-out infinite}
+.vis .prod-w img{width:100%;height:auto;filter:drop-shadow(0 40px 40px rgba(20,60,90,.32))}
+.vis .fl{position:relative;animation:fl 7s ease-in-out infinite}
+.vis .shine{position:absolute;inset:0;pointer-events:none;overflow:hidden;-webkit-mask:url(img/product.webp) center/100% 100% no-repeat;mask:url(img/product.webp) center/100% 100% no-repeat}
+.vis .shine::before{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:60%;background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.5) 50%,transparent 80%);transform:translateX(-120%);animation:shine 7s ease-in-out 1.4s infinite}
+@keyframes shine{0%{transform:translateX(-120%)}22%,100%{transform:translateX(220%)}}
+.vis::before{content:"";position:absolute;left:50%;top:52%;width:78%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));z-index:0}
+.js .hero .htx>*{animation:hin .7s cubic-bezier(.2,.7,.2,1) both}
+.js .hero .htx>:nth-child(2){animation-delay:.08s}.js .hero .htx>:nth-child(3){animation-delay:.16s}.js .hero .htx>:nth-child(4){animation-delay:.22s}.js .hero .htx>:nth-child(5){animation-delay:.28s}
+.js .vis .prod-w{animation:pin 1s cubic-bezier(.2,.7,.2,1) both}
+.js .stk{animation:sin .55s cubic-bezier(.3,1.4,.5,1) both;animation-delay:.55s}.js .stk.b{animation-delay:.7s}
+@keyframes hin{from{opacity:0;transform:translateY(16px)}}
+@keyframes pin{from{opacity:0;transform:translate(-50%,-38%) scale(.94)}}
+@keyframes sin{from{opacity:0;transform:translateY(10px) scale(.9)}}
 .vis .shadow{position:absolute;left:50%;bottom:-5%;width:80%;height:22px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(20,60,90,.28),transparent);animation:sh 6s ease-in-out infinite}
 @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 @keyframes sh{0%,100%{transform:translateX(-50%) scale(1);opacity:1}50%{transform:translateX(-50%) scale(.9);opacity:.7}}
-.bbs{position:absolute;inset:0;z-index:1;pointer-events:none}
-.bbs i{position:absolute;bottom:-30px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff 0 22%,rgba(255,255,255,.35) 46%,rgba(255,255,255,.08) 70%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9);animation:rise linear infinite;opacity:0}
-.bbs i.f{z-index:3}
-@keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:1}85%{opacity:.9}100%{transform:translate(var(--dx,0px),calc(-1 * var(--h,640px)));opacity:0}}
 .stk{display:inline-flex;align-items:center;gap:10px;padding:12px 20px 12px 12px;border-radius:999px;font-weight:600;font-size:17px;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 14px 30px -12px rgba(10,40,60,.35)}
 .stk .si{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none}
 .stks{position:absolute;z-index:4;left:6%;top:7%;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
@@ -131,53 +132,32 @@ header nav a:hover{background:#fff}
 .stk.a .si{background:var(--sky);color:#111}
 .stk.b{background:#fff;color:var(--ink)}
 .stk.b .si{background:var(--ink);color:var(--sky)}
-.vis .gl{position:absolute;z-index:4;background:rgba(255,255,255,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:22px;padding:14px 18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.8)}
-.vis .gl b{display:block;font-size:30px;font-weight:500;letter-spacing:-.03em;line-height:1}
-.vis .gl span{font-size:13.5px;color:#3d5563}
-.vis .g1{left:5%;bottom:6%}
-.vis .g2{right:5%;bottom:6%;text-align:right}
-.vis .g2 b{color:#0f6f9c}
-@media(max-width:1180px){.offer{grid-template-columns:minmax(0,1fr)}.offer li{flex-direction:row;align-items:center;gap:12px;padding:10px 14px}}
 @media(max-width:960px){
  .hero{grid-template-columns:minmax(0,1fr)}
  .vis{order:-1;min-height:0;aspect-ratio:1/1;max-height:520px}
 }
 @media(max-width:640px){
- .vis{aspect-ratio:auto;height:min(310px,40svh);min-height:250px}
+ .vis{aspect-ratio:auto;height:min(350px,42svh);min-height:250px}
  .vis .prod-w{width:auto;height:72%;top:55%;aspect-ratio:419/663}
  .vis .prod-w img{height:100%;width:auto}
- .vis .rings i:nth-child(1){width:200px;height:200px}.vis .rings i:nth-child(2){width:300px;height:300px}.vis .rings i:nth-child(3){width:420px;height:420px}
  .stk{font-size:14px;padding:7px 13px 7px 7px;gap:8px}.stk .si{width:26px;height:26px}.stk .si svg{width:14px;height:14px}
  .stks{left:12px;right:12px;top:auto;bottom:12px;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px}
- .vis .prod-w{top:44%;height:68%}
- .vis .gl{padding:9px 12px;border-radius:16px}.vis .gl b{font-size:21px}.vis .gl span{font-size:11.5px}
- .vis .g1{left:4%;bottom:5%}.vis .g2{right:4%;bottom:5%}
+ .vis .prod-w{top:44%;height:72%}
  .htx{padding-top:20px}
- .htx .chips{display:none}
  .hero h1{margin:0 0 10px;font-size:clamp(30px,8.6vw,38px);line-height:1.04}
  .hero .lead{font-size:15px;line-height:1.5}
  .htx .cta{margin-top:16px;gap:8px}
  .cta .btn{width:100%;justify-content:space-between}
  .cta .micro{width:100%;text-align:center;font-size:13px}
  .cta .micro br{display:none}.cta .micro b::after{content:" · "}
- .htx .offer{margin-top:14px}
- .offer li{padding:10px 12px}.offer .oi{width:34px;height:34px}.offer b{font-size:15px}.offer .t{font-size:13px}
- .htx .proof{padding-top:16px;font-size:13px;gap:8px 14px}
+ .htx .proof{padding-top:18px;font-size:12.5px}.proof>span{padding:0 10px}.proof b{font-size:21px}
 }
 @media(max-width:640px) and (max-height:760px){.vis{height:240px;min-height:0}.hero .lead{display:none}}
+@media(max-width:400px){.stk{font-size:13px;padding:6px 11px 6px 6px;gap:6px}.stk .si{width:24px;height:24px}.stks{left:8px;right:8px;bottom:10px;gap:5px;flex-wrap:nowrap}}
 
 .baN{margin-top:18px;color:var(--mute);font-size:clamp(16px,1.6vw,19px);max-width:720px}
 .fcta{display:grid;gap:10px;justify-items:start}
 @media(max-width:900px){.fcta .btn{width:100%;justify-content:space-between}.fcta .micro{justify-self:center}}
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.st{background:var(--pn);border-radius:32px;padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between;min-height:168px}
-.st span{color:var(--mute);font-size:15px;max-width:200px;line-height:1.35}
-.st b{font-size:clamp(36px,4.4vw,58px);font-weight:500;letter-spacing:-.04em;line-height:1;text-align:right}
-.st.dk{background:var(--deep);color:#fff}.st.dk span{color:#a4a4ad}
-.st.sk{background:var(--sky)}.st.sk span{color:#2b4a5a}
-@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.st{min-height:124px;padding:18px 20px;border-radius:26px}.st span{font-size:13.5px}}
-
 /* reviews */
 .rvh{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px;flex-wrap:wrap}
 .rvh p{color:var(--mute);max-width:460px;margin-top:12px}
@@ -199,23 +179,17 @@ header nav a:hover{background:#fff}
 .vc.more b{font-size:20px;font-weight:500;letter-spacing:-.02em;line-height:1.15}
 .vc.more .pl{width:56px;height:56px;border-radius:50%;background:#ff0033;display:grid;place-items:center}
 .rv{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
-.yt{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:320px;border-radius:var(--r);padding:clamp(20px,3.4vw,44px);background:var(--deep);color:#fff;text-decoration:none;overflow:hidden;isolation:isolate}
-.yt::before{content:"";position:absolute;right:-12%;bottom:-30%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(143,214,247,.35),transparent);z-index:-1}
+.yt{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:320px;border-radius:var(--r);padding:clamp(20px,3.4vw,44px);background:linear-gradient(160deg,#f5f5f7 0%,#e6f5fc 100%);color:var(--ink);text-decoration:none;overflow:hidden;isolation:isolate}
+.yt::before{content:"";position:absolute;right:-12%;bottom:-30%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(143,214,247,.55),transparent);z-index:-1}
 .yt .pl{width:80px;height:80px;border-radius:50%;background:#ff0033;display:grid;place-items:center;transition:transform .2s;box-shadow:0 0 0 10px rgba(255,0,51,.15);flex:none}
 .yt:hover .pl{transform:scale(1.06)}
 .yt h3{font-size:clamp(24px,3vw,40px);letter-spacing:-.03em;line-height:1.08;max-width:520px}
-.yt p{color:#a4a4ad;margin-top:10px;max-width:460px}
+.yt p{color:var(--mute);margin-top:10px;max-width:460px}
 .yt .row{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .yt .hd{display:inline-flex;align-items:center;gap:10px;font-weight:600}
-.yt .hd i{width:36px;height:36px;border-radius:50%;background:var(--sky);color:var(--ink);display:grid;place-items:center;font-style:normal;font-weight:700}
-.rvs{display:grid;gap:10px}
-.rq{background:#f5f5f7;border-radius:32px;padding:24px 26px}
-.rv.nv{grid-template-columns:minmax(0,1fr)}.rv.nv .rvs{grid-template-columns:repeat(2,minmax(0,1fr))}
-.rq b{display:block;font-size:clamp(19px,2vw,22px);font-weight:500;letter-spacing:-.02em;line-height:1.25}
-.rq span{display:block;color:var(--mute);font-size:15px;margin-top:8px}
-.rq.sk{background:var(--sky)}.rq.sk span{color:#264656}
-@media(max-width:900px){.rv{grid-template-columns:minmax(0,1fr)}.yt{min-height:0}.yt .pl{width:60px;height:60px}.rq{border-radius:26px;padding:20px 22px}}
-@media(max-width:640px){.arws{display:none}.rv.nv .rvs{grid-template-columns:minmax(0,1fr)}}
+.yt .hd i{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--sky);display:grid;place-items:center;font-style:normal;font-weight:700}
+@media(max-width:900px){.yt{min-height:0}.yt .pl{width:60px;height:60px}}
+@media(max-width:640px){.arws{display:none}}
 
 /* before / after */
 .ba{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:2.1/1;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:ew-resize;--p:50%}
@@ -241,89 +215,19 @@ header nav a:hover{background:#fff}
 .bub{animation:bub 4.6s ease-in infinite;transform-box:fill-box}
 @keyframes bub{0%{transform:translateY(0);opacity:0}12%{opacity:1}100%{transform:translateY(-260px);opacity:0}}
 @media(max-width:760px){.ba{aspect-ratio:1/1.08;border-radius:24px}.ba .ch{font-size:12px;padding:6px 9px;white-space:normal;max-width:31%;text-align:center;line-height:1.2}.ba .lb2{top:14px}.ba .ly.a .lb2{left:14px}.ba .ly.b .lb2{right:14px}.ba .lb2 span{font-size:12.5px}}
-.what{margin-top:34px}
-.orp{background:#f5f5f7;border-radius:28px;padding:clamp(20px,3vw,30px)}
-.orp h3{margin-bottom:4px}
-.scale{position:relative;margin:30px 0 8px;height:14px;border-radius:999px;background:linear-gradient(90deg,#2aa8e0 0%,#8fd6f7 40%,#e9e9ec 55%,#c8b48b 100%)}
-.mk{position:absolute;top:50%;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--ink)}
-.mk.g{background:var(--ink);box-shadow:0 0 0 5px var(--sky)}
-.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:16px}
-.orpl{display:grid;gap:8px}
-.orpl div{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;background:#fff;border-radius:16px;font-weight:500}
-.orpl div b{font-weight:600;white-space:nowrap}
-.orpl .gr{background:var(--ink);color:#fff}.orpl .gr b{color:var(--sky)}
-
-/* filtration explorer */
 .dark{background:var(--deep);color:#fff}
+.fsec{position:relative;overflow:hidden;isolation:isolate}
 .dark .hr{border-color:#2a2a33}.dark .hr p{color:#a4a4ad}
-.fx{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px}
-.fx-tabs{display:grid;gap:8px;align-content:start}
-.fx-tabs button{display:flex;align-items:center;gap:14px;border:0;border-radius:22px;background:#1d1d24;color:#fff;padding:14px 16px;cursor:pointer;text-align:left;font:500 16px/1.2 Onest,sans-serif;position:relative;overflow:hidden;transition:background .2s}
-.fx-tabs button:hover{background:#25252e}
-.fx-tabs .n{width:38px;height:38px;border-radius:50%;background:#2a2a33;display:grid;place-items:center;font-weight:600;font-size:14px;flex:none;color:var(--sky)}
-.fx-tabs small{display:block;color:#8d8d97;font-size:13px;margin-top:3px}
-.fx-tabs button[aria-selected=true]{background:#fff;color:var(--ink)}
-.fx-tabs button[aria-selected=true] .n{background:var(--ink)}
-.fx-tabs button[aria-selected=true] small{color:var(--mute)}
-.fx-tabs button.h2[aria-selected=true]{background:var(--sky)}
-.fx-tabs .tm{position:absolute;left:0;bottom:0;height:3px;background:var(--sky3);width:0}
-.fx-tabs button[aria-selected=true] .tm.run{animation:tm var(--dur,3200ms) linear forwards}
-@keyframes tm{to{width:100%}}
-.fx-v{background:#1d1d24;border-radius:28px;padding:clamp(20px,3vw,34px);display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:24px;align-items:start}
-.fx-v .tp{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.fx-v .cd{font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:#2a2a33;color:var(--sky)}
-.fx-v .sn{font-size:14px;color:#a4a4ad}
-.fx-v h3{font-size:clamp(23px,2.6vw,34px);letter-spacing:-.03em;margin:18px 0 10px}
-.fx-v p.d{color:#a4a4ad;min-height:3.1em}
-.fx-m{margin:22px 0 14px}
-.fx-m .bar{height:10px;border-radius:999px;background:#2a2a33;overflow:hidden}
-.fx-m .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--sky3),var(--sky));transition:width .5s cubic-bezier(.3,.7,.3,1)}
-.fx-m .lb{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#a4a4ad;margin-top:8px}
-.fx-m .lb b{color:#fff;font-weight:600}
-.fx-c{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
-.fx-c span{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;font-size:14px;box-shadow:inset 0 0 0 1.5px #3a3a45;color:#e4e4ea;transition:opacity .35s,background .35s,color .35s,box-shadow .35s}
-.fx-c span.gone{opacity:.38;text-decoration:line-through;text-decoration-thickness:1.5px}
-.fx-c span.now{opacity:1;background:#3a2b2b;box-shadow:inset 0 0 0 1.5px #b65a5a;color:#ffc9c9;text-decoration:line-through}
-.fx-c span.ad{background:var(--sky);color:var(--ink);box-shadow:none;font-weight:600;animation:qin .35s ease-out}
-.fx-c span.ad.off{display:none}
-.fx-g svg{width:100%;height:auto}
-.fx-g .wt{transition:fill .6s}
-.fx-g .gb{opacity:0;transition:opacity .5s}
-.fx-g.h .gb{opacity:1}
-.fx-g .gp{transition:opacity .5s}
-.gbub{animation:gbub 3.2s ease-in infinite;transform-box:fill-box}
-@keyframes gbub{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-110px);opacity:0}}
-@media(max-width:960px){
- .fx{grid-template-columns:minmax(0,1fr)}
- .fx-tabs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding-bottom:4px;scrollbar-width:none;margin:0 calc(-1*clamp(20px,4vw,56px));padding-left:clamp(20px,4vw,56px);padding-right:clamp(20px,4vw,56px);scroll-padding:0 clamp(20px,4vw,56px)}
- .fx-tabs::-webkit-scrollbar{display:none}
- .fx-tabs button{flex:none;scroll-snap-align:start;padding:8px 16px 8px 8px;border-radius:999px}
- .fx-tabs small{display:none}
- .fx-tabs .n{width:32px;height:32px}
-}
-@media(max-width:620px){.fx-v{display:block;position:relative;border-radius:24px}.fx-v .gwrap{position:absolute;right:16px;top:16px;width:58px}.fx-v .tp,.fx-v h3{padding-right:68px}.fx-v h3{margin-top:14px}.fx-v p.d{font-size:15px;min-height:4.6em}.fx-c span{font-size:13px;padding:7px 11px}}
-
 /* product */
 .prod{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:10px;align-items:start}
 .hs{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:794/800;background:#ddd}
-.hs>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.dot{position:absolute;z-index:2;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;padding:0;border-radius:50%;background:transparent;cursor:pointer;color:#111}
-.dot::before{content:"";position:absolute;inset:6px;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 4px 14px rgba(0,0,0,.25)}
-.dot::after{content:"";position:absolute;inset:6px;border-radius:50%;border:2px solid #fff;animation:pulse 2.2s ease-out infinite}
-.dot svg{position:relative;z-index:1;margin:auto;transition:transform .2s}
-.dot[aria-expanded=true]::before{background:var(--sky)}
-.dot[aria-expanded=true] svg{transform:rotate(45deg)}
-@keyframes pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(2);opacity:0}}
-.tip{position:absolute;z-index:3;width:min(240px,60%);background:rgba(255,255,255,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:18px;padding:11px 14px;box-shadow:0 14px 34px -12px rgba(0,0,0,.35);font-size:14px;line-height:1.4;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s}
-.tip.on{opacity:1;transform:none}
-.tip b{display:block;font-size:15px;font-weight:600;margin-bottom:2px}
-.tip span{color:var(--mute)}
+.hs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:26px 0}
 .ft{background:#f5f5f7;border-radius:20px;padding:16px 18px}
 .ft b{display:block;font-weight:600;font-size:15.5px}
 .ft span{font-size:14px;color:var(--mute);line-height:1.4;display:block;margin-top:2px}
-@media(max-width:960px){.prod{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.tip{font-size:13px;padding:9px 12px}.tip b{font-size:14px}.feat{gap:6px}.ft{padding:13px 14px;border-radius:18px}.ft b{font-size:14.5px}.ft span{font-size:13px}}
+@media(max-width:960px){.prod{grid-template-columns:minmax(0,1fr)}.hs{aspect-ratio:4/3}.hs img{object-position:50% 62%}}
+@media(max-width:640px){.feat{gap:6px}.ft{padding:13px 14px;border-radius:18px}.ft b{font-size:14.5px}.ft span{font-size:13px}}
 
 /* process */
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
@@ -333,7 +237,6 @@ header nav a:hover{background:#fff}
 .sp p{color:var(--mute);font-size:15px}
 .sp .free{position:absolute;right:18px;top:20px;background:var(--sky);font-size:13px;font-weight:600;padding:6px 11px;border-radius:999px}
 .sp.dk{background:var(--ink);color:#fff}.sp.dk p{color:#a4a4ad}.sp.dk .no{background:var(--sky);color:#111}
-.cta2{margin-top:26px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 @media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){
  .steps{grid-template-columns:minmax(0,1fr);gap:6px}
@@ -341,65 +244,19 @@ header nav a:hover{background:#fff}
  .sp .no{width:40px;height:40px;grid-row:span 2;font-size:15px}
  .sp h3{margin:0;font-size:17.5px;align-self:end}.sp p{font-size:14px}
  .sp .free{top:14px;right:14px;font-size:12px;padding:4px 9px}
- .cta2 .btn{width:100%;justify-content:space-between}.cta2 .micro{width:100%;text-align:center}.cta2 .micro br{display:none}.cta2 .micro b::after{content:" · "}
 }
 
-/* specs + kit */
-.spec{width:100%;border-collapse:collapse;font-size:16px}
-.spec td{padding:13px 0;border-bottom:1px solid var(--line);vertical-align:top}
-.spec td:last-child{text-align:right;font-weight:600;padding-left:12px}
-.kit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.kimg{border-radius:24px;overflow:hidden;background:#eef4f8;margin-top:22px}
-.kl{list-style:none;padding:0;margin:18px 0 0;columns:2;column-gap:24px;font-size:15px}
-.kl li{break-inside:avoid;padding:8px 0;border-bottom:1px solid var(--line)}
-@media(max-width:900px){.kit{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.spec{font-size:14.5px}.kl{font-size:14px}}
-
-/* science */
-.bars{display:grid;gap:12px;margin-top:8px}
-.bar2{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;align-items:center}
-.bar2 .tr{height:44px;border-radius:999px;background:#f2f2f4;overflow:hidden}
-.bar2 .fl{height:100%;border-radius:999px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:flex-end;padding:0 16px;font-weight:600;min-width:60px;white-space:nowrap}
-.bar2.pr .fl{background:repeating-linear-gradient(90deg,var(--sky) 0 10px,#bfe8fa 10px 14px);color:var(--ink)}
-.bar2 span{font-weight:500}
-.cites{display:grid;gap:8px}
-.cite{background:#f5f5f7;border-radius:22px;padding:17px 19px}
-.cite b{display:block;font-weight:600;margin-bottom:4px}
-.cite span{font-size:14px;color:var(--mute)}
-.disc{font-size:13px;color:var(--mute);margin-top:6px}
-
 /* trust */
-.trust{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.ph{border-radius:var(--r);overflow:hidden;position:relative;min-height:420px;background:#ddd}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ph .lab{position:absolute;left:14px;bottom:14px;right:14px;width:fit-content;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);padding:9px 15px;border-radius:999px;font-size:14px;font-weight:500}
 .certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:26px}
+@media(min-width:901px){#ishonch .pn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:clamp(24px,4vw,64px);align-items:center}#ishonch h2,#ishonch .big{grid-column:1}#ishonch .certs{grid-column:2;grid-row:1/span 2;margin-top:0}}
 .certs button{border:0;padding:8px;background:#f5f5f7;border-radius:18px;cursor:zoom-in}
-.certs img{border-radius:10px;width:100%;aspect-ratio:3/4.2;object-fit:cover}
+.certs img{border-radius:10px;width:100%;height:auto;aspect-ratio:3/4.2;object-fit:cover}
 .certs p{font-size:12.5px;color:var(--mute);margin-top:7px;text-align:left;line-height:1.3}
-.war{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-@media(max-width:900px){.trust{grid-template-columns:minmax(0,1fr)}.trust .ph{min-height:0;aspect-ratio:4/3}}
-@media(max-width:640px){.war .pill{font-size:13.5px;min-height:34px;padding:0 12px}}
-
-/* faq */
-details{border-bottom:1.5px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 0;font-weight:500;font-size:clamp(17px,1.8vw,22px);letter-spacing:-.015em;line-height:1.3;min-height:44px}
-summary::-webkit-details-marker{display:none}
-summary .pm{flex:none;width:40px;height:40px;border-radius:50%;background:#f2f2f4;display:grid;place-items:center;transition:transform .2s,background .2s}
-details[open] .pm{transform:rotate(45deg);background:var(--sky)}
-details p{color:var(--mute);padding:0 0 20px;max-width:720px}
-@media(max-width:640px){details p{font-size:15px}}
-
 /* final */
 .fin{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:center}
 .fin .lead{color:#a4a4ad;font-size:18px;margin-top:18px;max-width:540px}
-.fin .ofc{background:#fff;color:var(--ink);border-radius:30px;padding:clamp(20px,3vw,34px)}
-.fin .ofc h3{font-size:24px}
-.fin .ofc ul{list-style:none;padding:0;margin:16px 0 20px;display:grid;gap:10px}
-.fin .ofc li{display:flex;gap:12px;align-items:center;font-weight:500}
-.fin .ofc li i{width:28px;height:28px;border-radius:50%;background:var(--sky);display:grid;place-items:center;flex:none;color:#111}
-.fin .ofc .btn{width:100%;justify-content:space-between}
-.fin .ofc .micro{text-align:center;margin-top:10px}
+.fin h2{color:#fff}
+.fin::before{content:"";position:absolute;right:-10%;top:-40%;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(143,214,247,.22),transparent);pointer-events:none}
 .con{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
 .con a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border-radius:999px;box-shadow:inset 0 0 0 1.5px #34343e;text-decoration:none;font-weight:500}
 .con a:hover{background:#1d1d24}
@@ -410,16 +267,17 @@ footer .page{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 /* mobile bar */
 .mbar{display:none}
 @media(max-width:760px){
- .mbar{display:flex;gap:8px;position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:30;padding:7px;border-radius:999px;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px -10px rgba(0,0,0,.35);transform:translateY(150%);transition:transform .25s}
+ .mbar{display:flex;gap:8px;position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:30;padding:7px;border-radius:999px;background:#fff;box-shadow:0 10px 30px -10px rgba(0,0,0,.35);transform:translateY(150%);transition:transform .25s}
  .mbar.on{transform:none}
  .mbar .btn{flex:1;justify-content:space-between;min-height:54px}
  .mbar .sq{flex:none;width:54px;min-height:54px;padding:0;justify-content:center;background:var(--sky)}
  body{padding-bottom:84px}
 }
 .done .mbar,.mo .mbar{display:none}
+.fin-in .mbar.on{transform:translateY(150%)}
 
 /* modal */
-.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:12px;background:rgba(17,17,20,.58);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:12px;background:rgba(17,17,20,.62)}
 .modal.on{display:grid;animation:fade .2s ease-out}
 .modal .card{width:100%;max-width:520px;max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;position:relative;background:#fff;border-radius:32px;padding:26px 28px 28px;animation:pop .25s cubic-bezier(.2,.8,.3,1)}
 @keyframes fade{from{opacity:0}}
@@ -499,10 +357,13 @@ footer .page{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:600px){.qt{font-size:22px}.qs{font-size:14px;margin-bottom:14px}.op{font-size:15px;padding:11px 14px;min-height:54px}.op.big{min-height:76px}.op.big b{font-size:27px}.ok{gap:12px}.ok .ck{width:44px;height:44px}}
 @media(max-width:340px){.opts{grid-template-columns:minmax(0,1fr)}}
 
+.hero-off .vis *,.hero-off .vis *::before,.hero-off #hcta::after{animation-play-state:paused!important}
+.js .rvl{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rvl.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){
+ .js .rvl{opacity:1;transform:none}
  html{scroll-behavior:auto}
  *,*::before,*::after{animation:none!important;transition:none!important}
- .bbs{display:none}
 }
 </style>
 </head>
@@ -531,7 +392,7 @@ footer .page{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <header>
   <div class="page">
-    <a class="logo" href="#top" aria-label="Grano Aqua Origo">
+    <a class="logo" href="#top">
       <svg width="74" height="8" viewBox="0 0 74 8" aria-hidden="true"><path d="M2 5c10-5 22-5 34-1s24 3 36-1" fill="none" stroke="#8fd6f7" stroke-width="2" stroke-linecap="round"/></svg>
       <b>GRANO</b><small>AQUA ORIGO</small>
     </a>
@@ -539,10 +400,10 @@ footer .page{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <a href="#sharhlar" data-i="n1">Sharhlar</a>
       <a href="#nima" data-i="n2">Vodorodli suv</a>
       <a href="#mahsulot" data-i="n4">Mahsulot</a>
-      <a href="#savollar" data-i="n5">Savollar</a>
     </nav>
     <div class="lng" role="group" aria-label="Til / Язык"><button type="button" data-lang="uz" aria-pressed="true">UZ</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></div>
     <a class="tel js-tel" href="#" hidden></a>
+    <a class="hcl js-tel5" href="#" data-ia="aria-label:call" aria-label="Qo'ng'iroq qilish" hidden><svg width="18" height="18"><use href="#i-tel"/></svg></a>
     <a class="btn sm" href="#" data-open data-src="header"><span data-i="cta">Narxini bilish</span><span class="ar"><svg><use href="#i-ar"/></svg></span></a>
   </div>
 </header>
@@ -556,22 +417,22 @@ footer .page{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <p class="lead" data-i="hLead">Kran suvini 5 bosqichda 95% gacha tozalab, molekulyar vodorod (H₂) bilan boyitadigan filtr. Oshxona moykasi tagiga o'rnatiladi.</p>
 
     <div class="cta">
-      <a class="btn xl" id="hcta" href="#" data-open data-src="hero"><span data-i="cta">Narxini bilish</span><span class="ar"><svg><use href="#i-ar"/></svg></span></a>
+      <a class="btn xl gl" id="hcta" href="#" data-open data-src="hero"><span data-i="cta">Narxini bilish</span><span class="ar"><svg><use href="#i-ar"/></svg></span></a>
       <p class="micro" data-i="micro"><b>4 ta savol · 30 soniya</b><br>Hech qanday majburiyat yo'q</p>
     </div>
 
     <p class="hcall js-hcall" hidden><span data-i="orCall">yoki hoziroq qo'ng'iroq qiling:</span> <a class="js-tel4" href="#"></a></p>
 
     <div class="proof">
-      <span><svg width="16" height="16"><use href="#i-ok"/></svg><span data-i="p1"><b>35 000+</b> mamnun mijoz</span></span>
-      <span><svg width="16" height="16"><use href="#i-ok"/></svg><span data-i="p2"><b>2018</b> yildan beri</span></span>
-      <span><svg width="16" height="16"><use href="#i-ok"/></svg><span data-i="p4"><b>12</b> oy kafolat</span></span>
+      <span data-i="p1"><b>35 000+</b> mamnun mijoz</span>
+      <span data-i="p2"><b>2018</b> yildan beri</span>
+      <span data-i="p4"><b>12 oy</b> kafolat</span>
     </div>
   </div>
 
   <div class="vis">
     <div class="prod-w">
-      <picture><source srcset="img/product.webp" type="image/webp"><img src="img/product.png" width="419" height="663" alt="Grano Hydrogen" fetchpriority="high"></picture>
+      <div class="fl"><picture><source srcset="img/product.webp" type="image/webp"><img src="img/product.png" width="419" height="663" alt="Grano Hydrogen" fetchpriority="high"></picture><span class="shine" aria-hidden="true"></span></div>
       <span class="shadow" aria-hidden="true"></span>
     </div>
     <div class="stks">
@@ -598,7 +459,7 @@ footer .page{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <h3 data-i="ytT">Mijozlar sharhlari va o'rnatish jarayoni — videoda</h3>
         <p data-i="ytP">Grano filtrlari o'rnatilgan oilalar o'z tajribasini aytib beradi. Hammasini YouTube kanalimizda ko'ring.</p>
       </div>
-      <span class="btn sk" style="align-self:flex-start"><span data-i="ytB">Videolarni ko'rish</span><span class="ar"><svg><use href="#i-ar"/></svg></span></span>
+      <span class="btn" style="align-self:flex-start"><span data-i="ytB">Videolarni ko'rish</span><span class="ar"><svg><use href="#i-ar"/></svg></span></span>
     </a>
   </div>
 </section>
@@ -660,7 +521,7 @@ footer .page{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <!-- PRODUCT -->
 <section class="prod sec" id="mahsulot">
   <div class="hs js-hs">
-    <img src="img/install.jpg" alt="Grano Hydrogen" loading="lazy" decoding="async" width="794" height="800">
+    <picture><source type="image/webp" srcset="img/install-480.webp 480w, img/install.webp 794w" sizes="(max-width:960px) 100vw, 46vw"><img src="img/install.jpg" alt="Grano Hydrogen" loading="lazy" decoding="async" width="794" height="800"></picture>
   </div>
   <div class="pn">
     <h2>Grano Hydrogen</h2>
@@ -692,46 +553,25 @@ footer .page{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <h2 data-i="trT">Kafolat va sertifikatlar</h2>
     <p class="big" style="margin-top:14px;color:var(--mute)" data-i="trP">2018 yildan beri o'zbek xonadonlariga suv filtrlarini o'rnatib, xizmat ko'rsatib kelamiz.</p>
     <div class="certs">
-      <button type="button" data-img="img/cert1.jpg"><img src="img/cert1.jpg" alt="Waltek Testing Group" loading="lazy" decoding="async"><p data-i="ce1">Waltek sinov hisoboti</p></button>
-      <button type="button" data-img="img/cert2.jpg"><img src="img/cert2.jpg" alt="LVD / EMC" loading="lazy" decoding="async"><p data-i="ce2">LVD / EMC muvofiqlik</p></button>
-      <button type="button" data-img="img/cert3.jpg"><img src="img/cert3.jpg" alt="Japan Ultimate Technologies" loading="lazy" decoding="async"><p>Japan Ultimate Technologies</p></button>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="pn sec" id="savollar">
-  <div class="two">
-    <div>
-      <h2 data-i="fqT">Ko'p beriladigan savollar</h2>
-      <p class="mute" style="margin-top:16px" data-i="fqP">Javob topmadingizmi? So'rov qoldiring — mutaxassisimiz barcha savollarga javob beradi.</p>
-      <div style="margin-top:22px"><a class="btn" href="#" data-open data-src="faq"><span data-i="fqB">Savol berish</span><span class="ar"><svg><use href="#i-ar"/></svg></span></a></div>
-    </div>
-    <div class="js-faq">
-      <details open><summary><span data-i="q1">O'rnatish haqiqatan bepulmi?</span><span class="pm"><svg width="14" height="14"><use href="#i-pl"/></svg></span></summary><p data-i="a1">Ha. Ustamiz uyingizga keladi, filtrni moyka tagiga ulaydi, alohida kran o'rnatadi va ishlatishni ko'rsatib beradi. O'rnatish uchun alohida pul olinmaydi.</p></details>
-      <details><summary><span data-i="q2">Bo'lib to'lash mumkinmi?</span><span class="pm"><svg width="14" height="14"><use href="#i-pl"/></svg></span></summary><p data-i="a2">Ha. Filtrni bo'lib to'lash orqali olishingiz mumkin. Muddat va oylik to'lov miqdorini mutaxassisimiz konsultatsiyada aytadi.</p></details>
-      <details><summary><span data-i="q3">Grano Hydrogen narxi qancha?</span><span class="pm"><svg width="14" height="14"><use href="#i-pl"/></svg></span></summary><p data-i="a3">Narx amaldagi takliflar va to'lov usuliga bog'liq. 4 ta savolga javob bering — mutaxassisimiz aniq narx va bo'lib to'lash variantlarini aytadi.</p></details>
-      <details><summary><span data-i="q4">Vodorodli suv xavfsizmi?</span><span class="pm"><svg width="14" height="14"><use href="#i-pl"/></svg></span></summary><p data-i="a4">Ha. Bu tarkibida erigan H₂ bo'lgan oddiy ichimlik suvi. Vodorod rangsiz, ta'msiz va hidsiz; suvga hech qanday kimyoviy modda qo'shilmaydi.</p></details>
-      <details><summary><span data-i="q5">Filtr qayerga o'rnatiladi?</span><span class="pm"><svg width="14" height="14"><use href="#i-pl"/></svg></span></summary><p data-i="a5">Oshxona moykasining tagiga. Blok va 5 litrli bak shkafga joylashadi, moyka ustiga alohida toza suv krani o'rnatiladi. Ishlashi uchun 220 V rozetka kerak.</p></details>
-      <details><summary><span data-i="q7">Kafolat qanday?</span><span class="pm"><svg width="14" height="14"><use href="#i-pl"/></svg></span></summary><p data-i="a7">Uskunaga 12 oy kafolat, xizmat muddati 10 yil. Kafolat rasmiy servis markazida muntazam texnik xizmatdan o'tilganda amal qiladi. Kartrij va membrana — sarf materiallari.</p></details>
+      <button type="button" data-img="img/cert1.jpg"><picture><source srcset="img/cert1-s.webp 220w, img/cert1.webp 344w" sizes="(max-width:900px) 30vw, 17vw" type="image/webp"><img src="img/cert1.jpg" width="344" height="485" alt="Waltek Testing Group" loading="lazy" decoding="async"></picture><p data-i="ce1">Waltek sinov hisoboti</p></button>
+      <button type="button" data-img="img/cert2.jpg"><picture><source srcset="img/cert2-s.webp 220w, img/cert2.webp 344w" sizes="(max-width:900px) 30vw, 17vw" type="image/webp"><img src="img/cert2.jpg" width="344" height="485" alt="LVD / EMC" loading="lazy" decoding="async"></picture><p data-i="ce2">LVD / EMC muvofiqlik</p></button>
+      <button type="button" data-img="img/cert3.jpg"><picture><source srcset="img/cert3-s.webp 220w, img/cert3.webp 344w" sizes="(max-width:900px) 30vw, 17vw" type="image/webp"><img src="img/cert3.jpg" width="344" height="485" alt="" loading="lazy" decoding="async"></picture><p>Japan Ultimate Technologies</p></button>
     </div>
   </div>
 </section>
 
 <!-- FINAL -->
-<section class="pn dark sec">
+<section class="pn dark sec fsec">
   <div class="fin">
     <div>
-      <h2 data-i="fiT">Toza, vodorodli suv — o'z oshxonangizda</h2>
+      <h2 data-i="fiT">Toza, vodorodli suv&nbsp;— o'z oshxonangizda</h2>
       <p class="lead" data-i="fiP">So'rov qoldiring: mutaxassisimiz narxni, bo'lib to'lash shartlarini va bepul o'rnatish vaqtini aytadi.</p>
       <div class="con">
         <a class="js-tel2" href="#" hidden><svg width="18" height="18" style="color:#8fd6f7"><use href="#i-tel"/></svg><span></span></a>
         <a class="js-tg" href="#" hidden><svg width="18" height="18" viewBox="0 0 18 18"><path d="M16 3 1.8 8.4c-.9.4-.9 1 0 1.2l3.6 1.1 1.4 4.3c.2.5.4.6.8.2l2-1.9 3.8 2.8c.7.4 1.2.2 1.4-.7L17 4.1c.2-1-.4-1.4-1-1.1ZM6.2 10.4 13 6.1l-5.3 5-.2 2.5Z" fill="#8fd6f7"/></svg>Telegram</a>
-        <a class="js-ig" href="#" hidden><svg width="18" height="18" viewBox="0 0 18 18"><rect x="2" y="2" width="14" height="14" rx="4" fill="none" stroke="#8fd6f7" stroke-width="1.8"/><circle cx="9" cy="9" r="3.2" fill="none" stroke="#8fd6f7" stroke-width="1.8"/><circle cx="13" cy="5" r="1" fill="#8fd6f7"/></svg>Instagram</a>
-        <a class="js-yt2" href="https://youtube.com/@doston.t.a" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-yt"/></svg>YouTube</a>
       </div>
     </div>
-    <div class="fcta"><a class="btn xl" href="#" data-open data-src="final"><span data-i="cta">Narxini bilish</span><span class="ar"><svg><use href="#i-ar"/></svg></span></a><p class="micro" data-i="ofM">4 ta savol · 30 soniya</p></div>
+    <div class="fcta"><a class="btn xl sk" href="#" data-open data-src="final"><span data-i="cta">Narxini bilish</span><span class="ar"><svg><use href="#i-ar"/></svg></span></a><p class="micro" data-i="ofM">4 ta savol · 30 soniya</p></div>
   </div>
 </section>
 
@@ -742,7 +582,7 @@ footer .page{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </footer>
 
 <div class="mbar" id="mbar">
-  <a class="btn" href="#" data-open data-src="mbar"><span data-i="cta">Narxini bilish</span><span class="ar"><svg><use href="#i-ar"/></svg></span></a>
+  <a class="btn gl" href="#" data-open data-src="mbar"><span data-i="cta">Narxini bilish</span><span class="ar"><svg><use href="#i-ar"/></svg></span></a>
   <a class="btn sq js-tel3" href="#" data-ia="aria-label:call" aria-label="Qo'ng'iroq qilish" hidden><svg width="22" height="22" style="color:#111"><use href="#i-tel"/></svg></a>
 </div>
 
@@ -809,15 +649,6 @@ const TX = {
     demo: "Namuna rejimi: yuborish manzili hali sozlanmagan, lid hech qayerga ketmadi.", reset: "Boshqa raqamdan so'rov qoldirish",
     mTitle: "Narxini bilish — 4 ta savol", mSent: "So'rovingiz qabul qilingan", mExit: "Ketishdan oldin — narxni bilib oling",
     cd1: "· bugun oxirgi kun", cdN: n => `· aksiya tugashiga ${n} kun qoldi`,
-    fx: [
-      ["Dastlabki filtr","Gofrirlangan polipropilen va presslangan ko'mir mexanik aralashmalar va og'ir metallarni ushlab qoladi.",["Qum","Zang","Og'ir metallar","Organik birikmalar"]],
-      ["Ko'mirli filtr","Granullangan faollashtirilgan ko'mir qoldiq xlor, hid va begona ta'mni yutadi.",["Xlor","Hid","Begona ta'm"]],
-      ["Teskari osmos membranasi","Yangi avlod 4G membrana erigan tuzlar va mikroorganizmlarni to'xtatadi — 95% gacha tozalash.",["Erigan tuzlar","Bakteriyalar"]],
-      ["Postfiltr","Mineralizator va pH stabilizatori suvning ta'mini yaxshilaydi.","Yoqimli ta'm"],
-      ["Ishqoriy kartrij","Ichimlik suvini yengil ishqoriy holatga keltiradi.","Yengil ishqoriy pH"],
-      ["Vodorod generatori","Tozalangan suvni molekulyar vodorod bilan boyitadi — manfiy ORP suv.","Molekulyar vodorod H₂"]],
-    fxN: n => `${n}-bosqich`, fxL: "Yakuniy bosqich", fxR: "Olib tashlandi", fx95: " · 95% gacha",
-    hs: [["Aqlli displey","Har bir filtr resursini ko'rsatadi, almashtirish vaqtini o'zi eslatadi."],["5 bosqich + H₂ bitta korpusda","400 × 155 × 340 mm — moyka tagiga bemalol sig'adi."],["5 litrli bak","Toza suv doim tayyor turadi, bosim bilan beriladi."]],
     kind: { review: "Mijoz sharhi", blogger: "Bloger", install: "O'rnatish" }, more: "Barcha videolar YouTube kanalimizda"
   },
   ru: {
@@ -833,33 +664,20 @@ const TX = {
     demo: "Демо-режим: адрес отправки ещё не настроен, заявка никуда не ушла.", reset: "Оставить заявку с другого номера",
     mTitle: "Узнать цену — 4 вопроса", mSent: "Заявка уже принята", mExit: "Перед уходом — узнайте цену",
     cd1: "· сегодня последний день акции", cdN: n => `· до конца акции ${n} дн.`,
-    fx: [
-      ["Предфильтр","Гофрированный полипропилен и прессованный уголь задерживают механические примеси и тяжёлые металлы.",["Песок","Ржавчина","Тяжёлые металлы","Органика"]],
-      ["Угольный фильтр","Гранулированный активированный уголь поглощает остаточный хлор, запах и посторонний привкус.",["Хлор","Запах","Привкус"]],
-      ["Мембрана обратного осмоса","Мембрана нового поколения 4G задерживает растворённые соли и микроорганизмы — очистка до 95%.",["Растворённые соли","Бактерии"]],
-      ["Постфильтр","Минерализатор и стабилизатор pH улучшают вкус воды.","Приятный вкус"],
-      ["Щелочной картридж","Делает питьевую воду слабощелочной.","Слабощелочной pH"],
-      ["Генератор водорода","Насыщает очищенную воду молекулярным водородом — вода с отрицательным ОВП.","Молекулярный водород H₂"]],
-    fxN: n => `${n}-я ступень`, fxL: "Финальная ступень", fxR: "Удалено", fx95: " · до 95%",
-    hs: [["Умный дисплей","Показывает ресурс каждого фильтра и сам напоминает о замене."],["5 ступеней + H₂ в одном корпусе","400 × 155 × 340 мм — легко помещается под мойкой."],["Бак на 5 литров","Чистая вода всегда наготове и подаётся под давлением."]],
     kind: { review: "Отзыв клиента", blogger: "Блогер", install: "Установка" }, more: "Все видео на нашем YouTube-канале"
   }
 };
 const RU = {
   ann: "<b>Бесплатная установка</b> и <b>рассрочка</b> — на Grano Hydrogen", annL: "Узнать цену →",
-  n1: "Отзывы", n2: "Водородная вода", n3: "Очистка", n4: "Продукт", n5: "Вопросы", cta: "Узнать цену",
-  hChip: "Фильтр водородной воды",
+  n1: "Отзывы", n2: "Водородная вода",  n4: "Продукт",  cta: "Узнать цену",
   h1: 'Водородная вода у вас дома. <span class="hl">Установка&nbsp;— бесплатно.</span>',
   hLead: "Фильтр очищает воду из-под крана в 5 ступеней до 95% и насыщает её молекулярным водородом (H₂). Устанавливается под кухонную мойку.",
   micro: "<b>4 вопроса · 30 секунд</b><br>Без каких-либо обязательств",
-  o1: "Бесплатная установка", o1t: "Мастер приедет и всё подключит", o2: "Рассрочка", o2t: "Ежемесячными платежами, на удобный срок", o3: "Гарантия 12 месяцев", o3t: "Официальный сервисный центр",
-  p1: "<b>35 000+</b> довольных клиентов", p2: "С <b>2018</b> года", p4: "Гарантия <b>12</b> мес.", p3: "Отзывы",
-  g1: "степень очистки", g2: "генератор водорода",
+  o1: "Бесплатная установка",  o2: "Рассрочка",  o3: "Гарантия 12 месяцев",
+  p1: "<b>35 000+</b> довольных клиентов", p2: "<b>С 2018</b> года на рынке", p4: "<b>12 мес.</b> гарантии",
   rvT: "Клиенты и блогеры о Grano", rvP: "Семьи, у которых стоят фильтры Grano, и известные блогеры делятся своим опытом на видео.",
   ytT: "Отзывы клиентов и процесс установки — на видео", ytP: "Семьи с фильтрами Grano рассказывают о своём опыте. Смотрите всё на нашем YouTube-канале.", ytB: "Смотреть видео", ytOpen: "Открыть в YouTube ↗",
-  rq1: "С Grano сотрудничали многие известные блогеры Узбекистана", rq1t: "Они пользуются нашими фильтрами дома и рекомендуют их своей аудитории.",
-  rq2: "Более 35 000 довольных клиентов", rq2t: "С 2018 года, филиалы в 12 городах. Более 69 тысяч подписчиков в Instagram — @grano__uz.",
-  s1: "довольных клиентов", s2: "подписчиков в Instagram", s3: "на рынке с этого года", s4: "городов с филиалами", orCall: "или позвоните прямо сейчас:",
+      orCall: "или позвоните прямо сейчас:",
   baT: "Посмотрите на разницу", baP: "Сдвиньте линию: слева обычная вода из-под крана, справа — вода после Grano Hydrogen.",
   baA: "Вода из-под крана", baAo: "ОВП ≈ +400 мВ", baBo: "ОВП ≈ −400 мВ",
   c1: "Хлор", c2: "Ржавчина и песок", c3: "Тяжёлые металлы", c4: "Растворённые соли", c5: "Бактерии", c6: "Запах и привкус",
@@ -867,36 +685,15 @@ const RU = {
   baH: "← Сдвиньте →", baAria: "Линия сравнения: слева вода из-под крана, справа вода Grano Hydrogen",
   wB: "Водородная вода — это чистая питьевая вода с растворённым молекулярным водородом (H₂). Цвет, вкус и запах не меняются.",
   f0: "5 ступеней + H₂", f0t: "Обратный осмос, очистка до 95% и генератор водорода",
-  wM: "Генератор внутри Grano Hydrogen насыщает очищенную воду водородом, и вода получает отрицательный окислительно-восстановительный потенциал (ОВП). Чем ниже ОВП, тем выше антиоксидантные свойства воды.",
-  orpT: "ОВП воды, мВ", orpS: "Влево — антиоксидант, вправо — окислитель", orp1: "Вода Grano Hydrogen", orp2: "Зелёный чай", orp3: "Бутилированная вода", orp4: "Вода из-под крана", orpSrc: "Источник: каталог продукции Grano. Ориентировочные значения.",
-  fxT: "Как очищается вода", fxP: "Выберите ступень и посмотрите, что удаляет из воды каждый картридж.",
-  mC1: "Продукт", mC2: "Нажмите на точки", mP: "Система обратного осмоса с умным дисплеем и генератор водорода в одном корпусе. Ставится под мойку, чистая вода подаётся через отдельный кран.",
-  f1: "Умный дисплей", f1t: "Показывает ресурс каждого фильтра, сенсорное управление", f2: "Автопромывка", f2t: "Система сама промывает мембрану", f3: "Защита от гидроударов", f3t: "Редуктор и регулятор давления", f4: "Бак на 5 литров", f4t: "Чистая вода всегда наготове", f5: "Термозащитный слой", f5t: "Ударопрочный корпус", f6: "Компактный", tgW: "Написать в Telegram",
+    mP: "Система обратного осмоса с умным дисплеем и генератор водорода в одном корпусе. Ставится под мойку, чистая вода подаётся через отдельный кран.",
+  f1: "Умный дисплей", f1t: "Показывает ресурс каждого фильтра, сенсорное управление",     f4: "Бак на 5 литров", f4t: "Чистая вода всегда наготове",   f6: "Компактный",
   prT: "Как мы работаем", prP: "Никаких сложностей. Вы оставляете заявку — всё остальное делаем мы.",
   st1: "Оставляете заявку", st1t: "Отвечаете на 4 вопроса. 30 секунд, ничего не платите.", st2: "Специалист звонит вам", st2t: "Расскажет о цене, условиях рассрочки и ответит на все вопросы.",
   free: "Бесплатно", st3: "Мастер устанавливает", st3t: "Приезжает к вам, подключает фильтр и показывает, как им пользоваться.", st4: "Гарантия и сервис", st4t: "Гарантия 12 месяцев. Техобслуживание в официальном сервисном центре каждые 6 месяцев.",
-  prB: "Сделать первый шаг", prM: "<b>Бесплатная консультация</b><br>Без каких-либо обязательств",
-  scT: "Что говорит наука", scP: "Антиоксидантное действие молекулярного водорода активно изучается во всём мире с 2007 года.",
-  scH: "Число научных статей о молекулярном водороде", scS: "По данным PubMed, в год", scF: "1200+ прогноз", scSrc: "Источник: PubMed, на 02.02.2020; 2024–25 — прогноз (каталог Grano).",
-  ci1: "Водород как селективный антиоксидант", ci1t: "Ohsawa I. и др. Nature Medicine, 2007, 13(6): 688–694. Медицинская школа Ниппон, Токио.",
-  ci2: "Рандомизированное двойное слепое исследование у здоровых взрослых", ci2t: "Вода, богатая водородом, снизила показатели воспаления. Sim M. и др. Scientific Reports, 2020, 10: 12130. Сеул.",
-  ci3: "H₂ в организме после употребления", ci3t: "После питья водородной воды содержание H₂ в выдыхаемом воздухе достигает пика через 10–20 минут. Mikami и др., 2019.",
-  disc: "Водородная вода не является лекарственным средством. По вопросам здоровья консультируйтесь с врачом.",
-  spT: "Технические характеристики", sp1: "Модель", sp2: "Производительность", sp2v: "0,39 л/мин", sp3: "Мембрана", sp4: "Степень очистки", sp5: "Давление воды", sp5v: "0,1–0,4 МПа", sp6: "Температура воды", sp7: "Электропитание", sp7v: "220 В / 50 Гц, адаптер 24 В", sp8: "Размеры", sp8v: "400 × 155 × 340 мм",
-  kT: "Комплектация", kL: "<li>Основной блок очистки</li><li>Мембрана RO 150 GPD</li><li>Предфильтр PPC</li><li>Бак на 5 литров</li><li>Кран для чистой воды</li><li>Монтажный комплект</li><li>Дренажная линия</li><li>Адаптер 24 В</li><li>Инструкция по эксплуатации</li>",
-  trL: "Grano Aqua Origo — филиалы в 12 городах", trT: "Гарантия и сертификаты", trP: "С 2018 года устанавливаем и обслуживаем фильтры для воды в домах Узбекистана.",
-  w1: "Гарантия 12 месяцев", w2: "Срок службы 10 лет", w3: "Сервис каждые 6 месяцев", w4: "Официальный сервисный центр", ce1: "Протокол испытаний Waltek", ce2: "Соответствие LVD / EMC",
-  fqT: "Частые вопросы", fqP: "Не нашли ответ? Оставьте заявку — специалист ответит на все вопросы.", fqB: "Задать вопрос",
-  q1: "Установка правда бесплатная?", a1: "Да. Мастер приедет к вам, подключит фильтр под мойкой, установит отдельный кран и покажет, как им пользоваться. За установку отдельно платить не нужно.",
-  q2: "Можно купить в рассрочку?", a2: "Да, фильтр можно оформить в рассрочку. Срок и размер ежемесячного платежа специалист назовёт на консультации.",
-  q3: "Сколько стоит Grano Hydrogen?", a3: "Цена зависит от действующих предложений и способа оплаты. Ответьте на 4 вопроса — специалист назовёт точную цену и варианты рассрочки.",
-  q4: "Безопасна ли водородная вода?", a4: "Да. Это обычная питьевая вода с растворённым H₂. Водород не имеет цвета, вкуса и запаха; никакие химические вещества в воду не добавляются.",
-  q5: "Куда устанавливается фильтр?", a5: "Под кухонную мойку. Блок и бак на 5 литров размещаются в шкафу, над мойкой ставится отдельный кран для чистой воды. Для работы нужна розетка 220 В.",
-  q6: "Когда менять картриджи?", a6: "Умный дисплей показывает оставшийся ресурс каждого фильтра, по окончании срока загорается индикатор. Техобслуживание — не реже одного раза в 6 месяцев.",
-  q7: "Какая гарантия?", a7: "Гарантия на оборудование — 12 месяцев, срок службы — 10 лет. Гарантия действует при регулярном техобслуживании в официальном сервисном центре. Картриджи и мембрана — расходные материалы.",
-  q8: "Работает ли при низком давлении?", a8: "Система работает при давлении воды 0,1–0,4 МПа. Давление в вашем доме специалист уточнит на консультации.",
-  fiT: "Чистая водородная вода — на вашей кухне", fiP: "Оставьте заявку: специалист назовёт цену, условия рассрочки и время бесплатной установки.",
-  ofT: "Что вы получаете", of2: "Возможность рассрочки", of3: "Гарантия 12 месяцев и официальный сервис", of4: "Бесплатная консультация", ofM: "4 вопроса · 30 секунд",
+   trT: "Гарантия и сертификаты", trP: "С 2018 года устанавливаем и обслуживаем фильтры для воды в домах Узбекистана.",
+      ce1: "Протокол испытаний Waltek", ce2: "Соответствие LVD / EMC",
+  fiT: "Чистая водородная вода&nbsp;— на вашей кухне", fiP: "Оставьте заявку: специалист назовёт цену, условия рассрочки и время бесплатной установки.",
+      ofM: "4 вопроса · 30 секунд",
   foot: "Grano Hydrogen — фильтр обратного осмоса и генератор водорода.",
   call: "Позвонить", close: "Закрыть"
 };
@@ -935,12 +732,11 @@ const pretty = d => d.replace(/^998(\d{2})(\d{3})(\d{2})(\d{2})$/, "+998 $1 $2 $
 const telDigits = CFG.phone.replace(/\D/g, "");
 if (telDigits) {
   $(".js-hcall").hidden = false; $(".js-tel4").textContent = pretty(telDigits);
-  [".js-tel", ".js-tel2", ".js-tel3", ".js-tel4"].forEach(s => { const a = $(s); a.href = "tel:+" + telDigits; a.hidden = false; });
+  [".js-tel", ".js-tel2", ".js-tel3", ".js-tel4", ".js-tel5"].forEach(s => { const a = $(s); a.href = "tel:+" + telDigits; a.hidden = false; });
   $(".js-tel").textContent = pretty(telDigits); $(".js-tel2 span").textContent = pretty(telDigits); $(".js-foot").textContent = pretty(telDigits);
 }
 if (CFG.telegram) $$(".js-tg").forEach(a => { a.href = CFG.telegram; a.hidden = false; });
-if (CFG.instagram) { const a = $(".js-ig"); a.href = CFG.instagram; a.hidden = false; }
-if (CFG.youtube) $$(".js-yt,.js-yt2").forEach(a => a.href = CFG.youtube); else $$(".js-yt,.js-yt2").forEach(a => a.hidden = true);
+if (CFG.youtube) $$(".js-yt").forEach(a => a.href = CFG.youtube); else $$(".js-yt").forEach(a => a.hidden = true);
 
 /* aksiya muddati (faqat sozlangan bo'lsa) */
 const cdEl = $(".js-cd");
@@ -1249,6 +1045,19 @@ document.addEventListener("mouseout", e => {
 /* mobil pastki panel: hero tugmasi ko'rinmay qolganda (pastda ham, tepada ham) */
 const bar = $("#mbar");
 new IntersectionObserver(([en]) => bar.classList.toggle("on", en.intersectionRatio < .98), { threshold: [0, .98] }).observe($("#hcta"));
+
+/* hero ekrandan chiqsa, bezak animatsiyalari to'xtaydi (batareya va tezlik uchun) */
+if ("IntersectionObserver" in window) new IntersectionObserver(([en]) => document.body.classList.toggle("hero-off", !en.isIntersecting)).observe($(".vis"));
+
+/* oxirgi blokdagi katta tugma ko'rinsa, pastki panel yashirinadi */
+const fcta = $(".fcta");
+if (fcta && "IntersectionObserver" in window) new IntersectionObserver(([en]) => document.body.classList.toggle("fin-in", en.isIntersecting), { threshold: .3 }).observe(fcta);
+
+/* bo'limlar ekranga kirganda yumshoq paydo bo'ladi */
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: .06 });
+  $$("main > .sec, .prod > *").forEach(el => { if (el.classList.contains("prod")) return; el.classList.add("rvl"); rio.observe(el); });
+}
 
 setLang(lang);
 }

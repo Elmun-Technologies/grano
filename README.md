@@ -121,9 +121,13 @@ Skript kodini keyinroq o'zgartirsangiz: **Deploy → Manage deployments → ✏ 
 3. `https://api.telegram.org/bot<TOKEN>/getUpdates` manzilini oching va `chat.id` ni oling (odatda `-100…` bilan boshlanadi).
 4. Token va ID'ni sahifaga emas, Apps Script'ning **Script properties** qismiga yozing: `TG_BOT_TOKEN` va `TG_CHAT_ID`. Shunda token yashirin qoladi.
 
-## 7. Rasmlar
-Barcha rasmlar `img/` papkasida, Grano materiallaridan olingan:
-- `product.png` / `product.webp` — fonsiz mahsulot rasmi, birinchi ekranda;
-- `install.jpg` — o'rnatilgan filtr;
-- `cert1-3.jpg` — sertifikatlar;
+## 7. Rasmlar va shrift
+Barcha rasmlar `img/` papkasida, Grano materiallaridan olingan. Har bir rasmning yengil WebP nusxasi bor, brauzer o'zi mosini tanlaydi:
+- `product.webp` / `product.png` — fonsiz mahsulot rasmi, birinchi ekranda;
+- `install.webp`, `install-480.webp` / `install.jpg` — o'rnatilgan filtr;
+- `cert1-3-s.webp` (telefon uchun), `cert1-3.webp`, `cert1-3.jpg` (kattalashtirilganda) — sertifikatlar;
 - `hero.jpg` — havola ulashilganda chiqadigan rasm.
+
+Shrift (Onest) `fonts/` papkasida, saytning o'zidan yuklanadi va faqat kerakli harflar (lotin, kirill, H₂ va strelkalar) bilan qisqartirilgan. Google Fonts'ga so'rov ketmaydi.
+
+Rasmni almashtirsangiz, WebP nusxasini ham yangilang, aks holda brauzer eski WebP'ni ko'rsatadi.
