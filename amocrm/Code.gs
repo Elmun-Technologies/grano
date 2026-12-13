@@ -1,7 +1,10 @@
 /*
  * Grano Hydrogen sayti → amoCRM "Неразобранное".
  *
- * Faqat bitta ish qiling: pastdagi TOKEN qatoriga amoCRM tokenini qo'ying.
+ * Tokenlarni ikki joydan biriga qo'yish mumkin:
+ *  1) pastdagi qatorlarga, yoki
+ *  2) (tavsiya) ⚙ Настройки проекта → Свойства скрипта: TOKEN, CAPI_TOKEN, TEST_EVENT_CODE.
+ *     Shunda kodni yangilaganda tokenlarni qayta kiritish shart emas.
  */
 
 const TOKEN = "BU_YERGA_TOKENNI_QOYING";
@@ -11,6 +14,14 @@ const DOMAIN = "shmannanov.amocrm.ru";
 const CAPI_TOKEN = "BU_YERGA_CAPI_TOKENNI_QOYING";
 const PIXEL_ID = "1867616334392002";
 const TEST_EVENT_CODE = "";   // tekshirish uchun: Events Manager → "Тестовые события"dagi kod (masalan TEST12345). Ishlagach bo'sh qoldiring.
+
+// Свойства скрипта birinchi o'qiladi, bo'lmasa yuqoridagi qatorlar
+function cfg_(key, fallback) {
+  let v = "";
+  try { v = PropertiesService.getScriptProperties().getProperty(key) || ""; } catch (e) {}
+  v = String(v || fallback || "").trim();
+  return /^BU_YERGA/.test(v) ? "" : v;
+}
 
 
 /* ---------- Pastini o'zgartirish shart emas ---------- */
@@ -59,8 +70,8 @@ function doPost(e) {
 
 /* ---------- Facebook Conversions API: "Lead" hodisasi serverdan (pixel bilan bir xil event_id — ikki marta sanalmaydi) ---------- */
 function capi_(l) {
-  const tok = String(CAPI_TOKEN || "").trim();
-  if (!tok || /BU_YERGA/.test(tok) || !PIXEL_ID) return null;
+  const tok = cfg_("CAPI_TOKEN", CAPI_TOKEN);
+  if (!tok || !PIXEL_ID) return null;
   const u = ad_(l);
   const ph = String(l.phone || "").replace(/\D/g, "");
   const fn = String(l.name || "").trim().split(/\s+/)[0].toLowerCase();
@@ -85,7 +96,8 @@ function capi_(l) {
       utm_campaign: String(u.utm_campaign || ""), ad_id: String(u.ad_id || "") }
   };
   const body = { data: [ev] };
-  if (TEST_EVENT_CODE) body.test_event_code = TEST_EVENT_CODE;
+  const test = cfg_("TEST_EVENT_CODE", TEST_EVENT_CODE);
+  if (test) body.test_event_code = test;
   const res = UrlFetchApp.fetch("https://graph.facebook.com/v24.0/" + PIXEL_ID + "/events?access_token=" + encodeURIComponent(tok), {
     method: "post", contentType: "application/json", payload: JSON.stringify(body), muteHttpExceptions: true
   });
@@ -227,7 +239,7 @@ function api_(path, body, method) {
   const opt = {
     method: method || "post",
     contentType: "application/json",
-    headers: { Authorization: "Bearer " + TOKEN.trim() },
+    headers: { Authorization: "Bearer " + cfg_("TOKEN", TOKEN) },
     muteHttpExceptions: true
   };
   if (body) opt.payload = JSON.stringify(body);
