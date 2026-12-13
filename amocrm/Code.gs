@@ -7,6 +7,11 @@
 const TOKEN = "BU_YERGA_TOKENNI_QOYING";
 const DOMAIN = "shmannanov.amocrm.ru";
 
+// Facebook Conversions API: Events Manager → Grano Elite Pixel → Настройки → Conversions API → "Сгенерировать маркер доступа"
+const CAPI_TOKEN = "BU_YERGA_CAPI_TOKENNI_QOYING";
+const PIXEL_ID = "1867616334392002";
+const TEST_EVENT_CODE = "";   // tekshirish uchun: Events Manager → "Тестовые события"dagi kod (masalan TEST12345). Ishlagach bo'sh qoldiring.
+
 
 /* ---------- Pastini o'zgartirish shart emas ---------- */
 
@@ -38,16 +43,60 @@ function doPost(e) {
   if (cache.get(key)) return out_(true);
   cache.put(key, "1", 120);
 
+  let ok = true;
   try {
     toAmo_(lead);
-    return out_(true);
   } catch (err) {
     // amoCRM javob bermasa, lid yo'qolmasin: sizga email bo'lib keladi
+    ok = false;
     MailApp.sendEmail(Session.getEffectiveUser().getEmail(),
       "Grano: lid amoCRM'ga tushmadi — " + lead.name + " " + lead.phone,
       text_(lead) + "\n\nXato: " + err.message);
-    return out_(false);
   }
+  try { capi_(lead); } catch (err) { console.warn("CAPI: " + err.message); }
+  return out_(ok);
+}
+
+/* ---------- Facebook Conversions API: "Lead" hodisasi serverdan (pixel bilan bir xil event_id — ikki marta sanalmaydi) ---------- */
+function capi_(l) {
+  const tok = String(CAPI_TOKEN || "").trim();
+  if (!tok || /BU_YERGA/.test(tok) || !PIXEL_ID) return null;
+  const u = ad_(l);
+  const ph = String(l.phone || "").replace(/\D/g, "");
+  const fn = String(l.name || "").trim().split(/\s+/)[0].toLowerCase();
+  const ln = String(l.name || "").trim().split(/\s+/).slice(1).join(" ").toLowerCase();
+  const ct = norm_(String(l.region || "").replace(/ (shahri|viloyati)$/i, "")).replace(/ /g, "");
+  const ud = { country: [sha_("uz")] };
+  if (ph) { ud.ph = [sha_(ph)]; ud.external_id = [sha_(ph)]; }
+  if (fn) ud.fn = [sha_(fn)];
+  if (ln) ud.ln = [sha_(ln)];
+  if (ct) ud.ct = [sha_(ct)];
+  if (l.fbp) ud.fbp = String(l.fbp);
+  if (l.fbc) ud.fbc = String(l.fbc);
+  if (l.ua) ud.client_user_agent = String(l.ua).slice(0, 500);
+  const ev = {
+    event_name: "Lead",
+    event_time: Math.floor(Date.now() / 1000),
+    event_id: String(l.event_id || "lead-" + Date.now()),
+    action_source: "website",
+    event_source_url: String(l.url || l.page || "https://elmun-technologies.github.io/grano/"),
+    user_data: ud,
+    custom_data: { content_name: BRAND, content_category: String(l.region || ""), lang: String(l.lang || ""),
+      utm_campaign: String(u.utm_campaign || ""), ad_id: String(u.ad_id || "") }
+  };
+  const body = { data: [ev] };
+  if (TEST_EVENT_CODE) body.test_event_code = TEST_EVENT_CODE;
+  const res = UrlFetchApp.fetch("https://graph.facebook.com/v24.0/" + PIXEL_ID + "/events?access_token=" + encodeURIComponent(tok), {
+    method: "post", contentType: "application/json", payload: JSON.stringify(body), muteHttpExceptions: true
+  });
+  const code = res.getResponseCode();
+  if (code < 200 || code >= 300) throw new Error(code + " " + res.getContentText().slice(0, 300));
+  return JSON.parse(res.getContentText() || "{}");
+}
+
+function sha_(s) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(s), Utilities.Charset.UTF_8)
+    .map(b => ("0" + (b & 255).toString(16)).slice(-2)).join("");
 }
 
 function doGet() { return out_(true); }
@@ -243,4 +292,11 @@ function testLead() {
     device: "Mobil (iPhone, Instagram)", screen: "390x844"
   });
   Logger.log("Tayyor! amoCRM → Сделки → Неразобранное ni tekshiring.");
+}
+
+/* Facebook tekshiruvi: TEST_EVENT_CODE ni qo'yib, shu funksiyani ishga tushiring → Events Manager "Тестовые события"da Lead chiqadi. */
+function testCapi() {
+  const r = capi_({ name: "Test Grano", phone: "+998900000000", region: "Toshkent shahri", lang: "uz",
+    event_id: "test-" + Date.now(), page: "https://elmun-technologies.github.io/grano/", ua: "Mozilla/5.0 (iPhone)" });
+  Logger.log(r ? "Facebook javobi: " + JSON.stringify(r) : "CAPI_TOKEN qo'yilmagan");
 }

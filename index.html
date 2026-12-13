@@ -987,7 +987,7 @@ box.addEventListener("submit", async e => {
     source: [utm.utm_source, utm.utm_campaign].filter(Boolean).join(" / "), ...utm,
     utm, url: land.url, referrer: land.ref, device: device(), screen: `${screen.width}x${screen.height}`,
     secs: Math.round((Date.now() - land.t0) / 1000), event_id: "lead-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
-    fbp: cookie("_fbp"), fbc: cookie("_fbc") || (utm.fbclid ? "fb.1." + land.t0 + "." + utm.fbclid : ""), videos: seenV.join("; "), tz: Intl.DateTimeFormat().resolvedOptions().timeZone || ""
+    ua: navigator.userAgent, fbp: cookie("_fbp"), fbc: cookie("_fbc") || (utm.fbclid ? "fb.1." + land.t0 + "." + utm.fbclid : ""), videos: seenV.join("; "), tz: Intl.DateTimeFormat().resolvedOptions().timeZone || ""
   };
   busy = true; btn.disabled = true; const label = btn.innerHTML; btn.textContent = t.sending;
   try {

@@ -109,6 +109,12 @@ utm_source=facebook&utm_medium=paid_social&utm_campaign={{campaign.name}}&utm_co
 
 Shunda har bir lidda qaysi kampaniya, guruh, reklama va joylashuvdan kelgani ko'rinadi.
 
+### 5.5. Facebook Pixel va Conversions API
+- Pixel: **Grano Elite Pixel** (`1867616334392002`), `CFG.fbPixel`da. Hodisalar: PageView, Lead (eventID bilan), Contact (telefon/Telegram), FormOpen, QuizStart, QuizStep, VideoOpen.
+- Conversions API: Apps Script har bir lidni Facebook'ga serverdan ham `Lead` qilib yuboradi (telefon, ism, shahar SHA-256 bilan shifrlangan; fbp/fbc; pixel bilan bir xil `event_id` — ikki marta sanalmaydi).
+- Yoqish: Events Manager → Grano Elite Pixel → Настройки → Conversions API → **Сгенерировать маркер доступа**, uni `Code.gs`dagi `CAPI_TOKEN` qatoriga qo'ying va yangi versiyani deploy qiling.
+- Tekshirish: Events Manager → **Тестовые события**dagi kodni `TEST_EVENT_CODE`ga qo'yib, `testCapi` ni ishga tushiring. Ishlagach kodni bo'sh qoldiring.
+
 ## 7. Rasmlar va shrift
 Barcha rasmlar `img/` papkasida, Grano materiallaridan olingan. Har bir rasmning yengil WebP nusxasi bor, brauzer o'zi mosini tanlaydi:
 - `product.webp` / `product.png` — fonsiz mahsulot rasmi, birinchi ekranda;
