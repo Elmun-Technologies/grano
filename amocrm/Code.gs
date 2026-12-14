@@ -370,6 +370,47 @@ function testTelegram() {
   Logger.log(ok ? "Yuborildi — guruhni tekshiring." : "Yuborilmadi: TG_TOKEN/TG_CHAT ni tekshiring (avval tgSetup).");
 }
 
+/* amoCRM'ga tushmay, emailga kelgan lidlarni Telegram guruhga qayta yuborish.
+   Shu funksiyani tanlab "Выполнить" bosing (1-marta Gmail'ga ruxsat so'raydi).
+   Har bir xat faqat 1 marta yuboriladi — qayta ishga tushirsangiz, yangilarinigina yuboradi.
+   TEST bilan boshlanadigan sinov lidlari o'tkazib yuboriladi. */
+function resendFromGmail() {
+  if (!cfg_("TG_TOKEN", TG_TOKEN) || !tgChats_().length) { Logger.log("Avval tgSetup ni ishga tushiring."); return; }
+  const props = PropertiesService.getScriptProperties();
+  const done = JSON.parse(props.getProperty("TG_RESENT") || "[]");
+  const msgs = [];
+  GmailApp.search('subject:"Grano: lid amoCRM" newer_than:7d', 0, 200).forEach(t =>
+    t.getMessages().forEach(m => { if (/^Grano: lid amoCRM/.test(m.getSubject())) msgs.push(m); }));
+  msgs.sort((a, b) => a.getDate() - b.getDate());
+
+  let sent = 0, skipped = 0;
+  msgs.forEach(m => {
+    const id = m.getId();
+    if (done.indexOf(id) >= 0) return;
+    const body = m.getPlainBody().split(/\n\s*\nXato:/)[0].trim();
+    const get = k => ((body.match(new RegExp("^" + k + ": (.*)$", "m")) || [])[1] || "-").trim();
+    const name = get("Ism");
+    if (/^test/i.test(name)) { done.push(id); skipped++; return; }
+    const when = Utilities.formatDate(m.getDate(), TZ, "dd.MM.yyyy HH:mm");
+    const text = [
+      "♻️ amoCRM'ga TUSHMAGAN LID — " + BRAND,
+      "🕒 " + when + " (Toshkent)",
+      "👤 " + name,
+      "📞 " + get("Telefon"),
+      "📍 " + get("Hudud"),
+      "📣 " + get("Manba").replace(BRAND + " | Sayt — ", "") + (get("utm_content") !== "-" ? " · " + get("utm_content") : "")
+    ].join("\n") + "\n\n— Batafsil —\n" + body;
+    let ok = false;
+    tgChats_().forEach(c => { try { tgSend_(c, text); ok = true; } catch (e) { Logger.log("Xato: " + e.message); } });
+    if (!ok) return;
+    done.push(id); sent++;
+    props.setProperty("TG_RESENT", JSON.stringify(done.slice(-500)));
+    Utilities.sleep(1500);   // Telegram cheklovi: guruhga daqiqasiga ~20 xabar
+  });
+  props.setProperty("TG_RESENT", JSON.stringify(done.slice(-500)));
+  Logger.log("Topildi: " + msgs.length + " ta xat. Telegramga yuborildi: " + sent + " ta. Sinov (TEST) o'tkazildi: " + skipped + " ta.");
+}
+
 function out_(ok) {
   return ContentService.createTextOutput(JSON.stringify({ ok: ok })).setMimeType(ContentService.MimeType.JSON);
 }

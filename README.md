@@ -127,6 +127,8 @@ Apps Script har bir lidni Telegram guruhga ham yuboradi (amoCRM ishlasa ham, ish
 
 Ikkalasi (amoCRM va Telegram) ham ishlamasa, lid Apps Script egasining emailiga keladi.
 
+Emailga tushib qolgan lidlarni guruhga yuborish: muharrirda `resendFromGmail` → **Выполнить** (oxirgi 7 kun; har bir xat bir marta yuboriladi, TEST lidlar o'tkaziladi).
+
 ## 7. Rasmlar va shrift
 Barcha rasmlar `img/` papkasida, Grano materiallaridan olingan. Har bir rasmning yengil WebP nusxasi bor, brauzer o'zi mosini tanlaydi:
 - `product.webp` / `product.png` — fonsiz mahsulot rasmi, birinchi ekranda;
