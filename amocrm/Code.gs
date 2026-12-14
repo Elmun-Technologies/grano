@@ -1,9 +1,9 @@
 /*
- * Grano Hydrogen sayti → amoCRM "Неразобранное".
+ * Grano Hydrogen sayti → amoCRM "Неразобранное" + Telegram guruh.
  *
  * Tokenlarni ikki joydan biriga qo'yish mumkin:
  *  1) pastdagi qatorlarga, yoki
- *  2) (tavsiya) ⚙ Настройки проекта → Свойства скрипта: TOKEN, CAPI_TOKEN, TEST_EVENT_CODE.
+ *  2) (tavsiya) ⚙ Настройки проекта → Свойства скрипта: TOKEN, CAPI_TOKEN, TG_TOKEN, TG_CHAT, TEST_EVENT_CODE.
  *     Shunda kodni yangilaganda tokenlarni qayta kiritish shart emas.
  */
 
@@ -13,6 +13,11 @@ const DOMAIN = "shmannanov.amocrm.ru";
 // Facebook Conversions API: Events Manager → Grano Elite Pixel → Настройки → Conversions API → "Сгенерировать маркер доступа"
 const CAPI_TOKEN = "BU_YERGA_CAPI_TOKENNI_QOYING";
 const PIXEL_ID = "1867616334392002";
+// Telegram: @BotFather'dan olingan bot tokeni va guruh ID (TG_CHAT ni tgSetup() o'zi topib saqlaydi).
+// Bir nechta chatga yuborish uchun TG_CHAT'ga vergul bilan yozing: -100123,-100456
+const TG_TOKEN = "BU_YERGA_BOT_TOKENNI_QOYING";
+const TG_CHAT = "";
+
 const TEST_EVENT_CODE = "";   // tekshirish uchun: Events Manager → "Тестовые события"dagi kod (masalan TEST12345). Ishlagach bo'sh qoldiring.
 
 // Свойства скрипта birinchi o'qiladi, bo'lmasa yuqoridagi qatorlar
@@ -54,16 +59,22 @@ function doPost(e) {
   if (cache.get(key)) return out_(true);
   cache.put(key, "1", 120);
 
-  let ok = true;
-  try {
-    toAmo_(lead);
-  } catch (err) {
-    // amoCRM javob bermasa, lid yo'qolmasin: sizga email bo'lib keladi
-    ok = false;
+  // 1) amoCRM
+  let amoId = null, amoErr = "";
+  try { amoId = toAmo_(lead); }
+  catch (err) { amoErr = err.message; }
+
+  // 2) Telegram — har doim (amoCRM ishlasa ham, ishlamasa ham)
+  let tgOk = false;
+  try { tgOk = tg_(lead, amoId, amoErr); } catch (err) { console.warn("Telegram: " + err.message); }
+
+  // 3) Ikkalasi ham ishlamasa — lid yo'qolmasin: emailga
+  if (!amoId && !tgOk) {
     MailApp.sendEmail(Session.getEffectiveUser().getEmail(),
       "Grano: lid amoCRM'ga tushmadi — " + lead.name + " " + lead.phone,
-      text_(lead) + "\n\nXato: " + err.message);
+      text_(lead) + "\n\nXato: " + amoErr);
   }
+  const ok = !!amoId || tgOk;
   try { capi_(lead); } catch (err) { console.warn("CAPI: " + err.message); }
   return out_(ok);
 }
@@ -287,6 +298,76 @@ function text_(l) {
   if (l.device) lines.push("Qurilma: " + l.device + (l.screen ? ", ekran " + l.screen : ""));
   if (l.tz && l.tz !== TZ) lines.push("Qurilma vaqt mintaqasi: " + l.tz);
   return lines.join("\n");
+}
+
+/* ---------- Telegram ---------- */
+
+function tgChats_() {
+  return cfg_("TG_CHAT", TG_CHAT).split(/[,\s]+/).filter(String);
+}
+
+function tgSend_(chat, text) {
+  const res = UrlFetchApp.fetch("https://api.telegram.org/bot" + cfg_("TG_TOKEN", TG_TOKEN) + "/sendMessage", {
+    method: "post", contentType: "application/json", muteHttpExceptions: true,
+    payload: JSON.stringify({ chat_id: chat, text: text.slice(0, 4000), disable_web_page_preview: true })
+  });
+  const r = JSON.parse(res.getContentText() || "{}");
+  if (!r.ok) throw new Error("Telegram " + res.getResponseCode() + ": " + (r.description || res.getContentText().slice(0, 200)));
+  return r;
+}
+
+function tg_(l, amoId, amoErr) {
+  if (!cfg_("TG_TOKEN", TG_TOKEN) || !tgChats_().length) return false;
+  const u = ad_(l);
+  const head = [
+    "🆕 YANGI LID — " + BRAND,
+    "👤 " + l.name,
+    "📞 " + l.phone,
+    "📍 " + (l.region || "-"),
+    "📣 " + channel_(l, u) + (u.utm_content ? " · " + u.utm_content : ""),
+    amoId ? "✅ amoCRM'ga tushdi (#" + amoId + ")"
+          : "⚠️ amoCRM'ga tushmadi" + (/ 402/.test(amoErr) ? " (obuna to'lanmagan)" : amoErr ? " — " + amoErr.slice(0, 80) : "") + ". Shu yerdan ishlang!"
+  ].join("\n");
+  const text = head + "\n\n— Batafsil —\n" + text_(l);
+  let sent = 0;
+  tgChats_().forEach(c => { try { tgSend_(c, text); sent++; } catch (e) { console.warn(e.message); } });
+  return sent > 0;
+}
+
+/* 1-marta sozlash: botni guruhga qo'shing, guruhga /start yozing, keyin shu funksiyani "Выполнить" qiling.
+   Guruh ID'sini topib TG_CHAT ga o'zi saqlaydi va guruhga sinov xabar yuboradi. */
+function tgSetup() {
+  const token = cfg_("TG_TOKEN", TG_TOKEN);
+  if (!token) { Logger.log("Avval Свойства скрипта'ga TG_TOKEN qo'ying (@BotFather bergan token)."); return; }
+  const base = "https://api.telegram.org/bot" + token;
+  const me = JSON.parse(UrlFetchApp.fetch(base + "/getMe", { muteHttpExceptions: true }).getContentText());
+  if (!me.ok) { Logger.log("Token noto'g'ri: " + JSON.stringify(me)); return; }
+  const up = JSON.parse(UrlFetchApp.fetch(base + "/getUpdates", { muteHttpExceptions: true }).getContentText());
+  const chats = {};
+  (up.result || []).forEach(x => {
+    const m = x.message || x.channel_post || x.my_chat_member || x.edited_message;
+    if (m && m.chat) chats[m.chat.id] = m.chat;
+  });
+  const list = Object.keys(chats).map(id => chats[id]);
+  list.forEach(c => Logger.log("Chat: " + c.id + " | " + (c.title || c.first_name || "") + " | " + c.type));
+  const groups = list.filter(c => c.type !== "private");
+  const pick = (groups.length ? groups : list).pop();
+  if (!pick) { Logger.log("Bot @" + me.result.username + " hech qanday xabar olmagan. Botni guruhga qo'shing, guruhga /start@" + me.result.username + " yozing va qayta ishga tushiring."); return; }
+  PropertiesService.getScriptProperties().setProperty("TG_CHAT", String(pick.id));
+  tgSend_(pick.id, "✅ Grano sayt lidlari shu chatga tushadi.");
+  Logger.log("Tayyor! TG_CHAT = " + pick.id + " (" + (pick.title || pick.first_name) + ") saqlandi. Guruhni tekshiring.");
+}
+
+/* Tekshirish: Telegram guruhga to'liq ko'rinishdagi sinov lid keladi (amoCRM'ga yozmaydi). */
+function testTelegram() {
+  const ok = tg_({
+    name: "Test Grano", phone: "+998900000000", region: "Toshkent shahri", family: "3–4 kishi",
+    goal: "Oila salomatligi", lang: "uz", form: "hero", secs: 95,
+    page: "https://elmun-technologies.github.io/grano/",
+    utm: { utm_source: "facebook", utm_medium: "paid_social", utm_campaign: "TEST", utm_content: "Test reklama", placement: "Instagram_Reels" },
+    device: "Mobil (iPhone, Instagram)"
+  }, null, "sinov xabari");
+  Logger.log(ok ? "Yuborildi — guruhni tekshiring." : "Yuborilmadi: TG_TOKEN/TG_CHAT ni tekshiring (avval tgSetup).");
 }
 
 function out_(ok) {

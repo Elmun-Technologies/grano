@@ -115,6 +115,18 @@ Shunda har bir lidda qaysi kampaniya, guruh, reklama va joylashuvdan kelgani ko'
 - Yoqish: Events Manager → Grano Elite Pixel → Настройки → Conversions API → **Сгенерировать маркер доступа**, uni `Code.gs`dagi `CAPI_TOKEN` qatoriga qo'ying va yangi versiyani deploy qiling.
 - Tekshirish: Events Manager → **Тестовые события**dagi kodni `TEST_EVENT_CODE`ga qo'yib, `testCapi` ni ishga tushiring. Ishlagach kodni bo'sh qoldiring.
 
+### 5.6. Telegram guruhga lidlar
+Apps Script har bir lidni Telegram guruhga ham yuboradi (amoCRM ishlasa ham, ishlamasa ham). Xabarda amoCRM holati ko'rinadi: ✅ tushdi yoki ⚠️ tushmadi. Bot tokeni saytda emas, faqat Apps Script'da saqlanadi.
+
+1. Telegram'da **@BotFather** → `/newbot` → nom bering → bergan tokenni nusxalang.
+2. Telegram guruh yarating (yoki borini oling), botni guruhga **a'zo qilib qo'shing**, guruhga `/start@bot_nomi` yozing.
+3. Apps Script → ⚙ Настройки проекта → Свойства скрипта → `TG_TOKEN` = bot tokeni.
+4. Muharrirda `tgSetup` ni tanlab **Выполнить**: guruh ID'sini topib `TG_CHAT`ga o'zi saqlaydi va guruhga "✅" xabar yuboradi.
+5. Kod yangilangan bo'lsa: **Развертывание → Управление развертываниями → ✏️ → Версия: Новая версия → Развернуть** (URL o'zgarmaydi).
+6. `testTelegram` — guruhga sinov lid keladi.
+
+Ikkalasi (amoCRM va Telegram) ham ishlamasa, lid Apps Script egasining emailiga keladi.
+
 ## 7. Rasmlar va shrift
 Barcha rasmlar `img/` papkasida, Grano materiallaridan olingan. Har bir rasmning yengil WebP nusxasi bor, brauzer o'zi mosini tanlaydi:
 - `product.webp` / `product.png` — fonsiz mahsulot rasmi, birinchi ekranda;
