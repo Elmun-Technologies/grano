@@ -312,6 +312,15 @@ function tgSend_(chat, text) {
     payload: JSON.stringify({ chat_id: chat, text: text.slice(0, 4000), disable_web_page_preview: true })
   });
   const r = JSON.parse(res.getContentText() || "{}");
+  // Guruh "supergroup"ga aylansa, ID o'zgaradi: yangi ID'ni o'zi saqlab, qayta yuboradi
+  const to = r.parameters && r.parameters.migrate_to_chat_id;
+  if (!r.ok && to && String(to) !== String(chat)) {
+    const props = PropertiesService.getScriptProperties();
+    const list = tgChats_().map(c => String(c) === String(chat) ? String(to) : c);
+    props.setProperty("TG_CHAT", list.join(","));
+    console.log("TG_CHAT yangilandi: " + chat + " → " + to);
+    return tgSend_(to, text);
+  }
   if (!r.ok) throw new Error("Telegram " + res.getResponseCode() + ": " + (r.description || res.getContentText().slice(0, 200)));
   return r;
 }
