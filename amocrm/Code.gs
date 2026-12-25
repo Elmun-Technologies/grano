@@ -327,20 +327,25 @@ function tgSend_(chat, text) {
 
 function tg_(l, amoId, amoErr) {
   if (!cfg_("TG_TOKEN", TG_TOKEN) || !tgChats_().length) return false;
-  const u = ad_(l);
-  const head = [
-    "🆕 YANGI LID — " + BRAND,
-    "👤 " + l.name,
-    "📞 " + l.phone,
-    "📍 " + (l.region || "-"),
-    "📣 " + channel_(l, u) + (u.utm_content ? " · " + u.utm_content : ""),
-    amoId ? "✅ amoCRM'ga tushdi (#" + amoId + ")"
-          : "⚠️ amoCRM'ga tushmadi" + (/ 402/.test(amoErr) ? " (obuna to'lanmagan)" : amoErr ? " — " + amoErr.slice(0, 80) : "") + ". Shu yerdan ishlang!"
-  ].join("\n");
-  const text = head + "\n\n— Batafsil —\n" + text_(l);
+  const text = tgText_(l.name, l.phone, l.region, l.family, l.goal) +
+    (amoId ? "" : "\n\n⚠️ amoCRM'ga tushmadi. Shu yerdan ishlang!");
   let sent = 0;
   tgChats_().forEach(c => { try { tgSend_(c, text); sent++; } catch (e) { console.warn(e.message); } });
   return sent > 0;
+}
+
+/* Telegram guruhga qisqa xabar: telefonda scroll qilmasdan o'qiladi.
+   Manba, UTM, havolalar va boshqa texnik ma'lumotlar faqat amoCRM izohida qoladi. */
+function tgText_(name, phone, region, family, goal) {
+  const v = x => (x && x !== "-") ? String(x) : "";
+  return [
+    "🆕 Yangi ariza",
+    "👤 " + (v(name) || "-"),
+    "📞 " + (v(phone) || "-"),
+    v(goal) && "🎯 " + v(goal),
+    v(family) && "👨‍👩‍👧 " + v(family),
+    v(region) && "📍 " + v(region)
+  ].filter(Boolean).join("\n");
 }
 
 /* 1-marta sozlash: botni guruhga qo'shing, guruhga /start yozing, keyin shu funksiyani "Выполнить" qiling.
@@ -367,7 +372,7 @@ function tgSetup() {
   Logger.log("Tayyor! TG_CHAT = " + pick.id + " (" + (pick.title || pick.first_name) + ") saqlandi. Guruhni tekshiring.");
 }
 
-/* Tekshirish: Telegram guruhga to'liq ko'rinishdagi sinov lid keladi (amoCRM'ga yozmaydi). */
+/* Tekshirish: Telegram guruhga sinov lid keladi (amoCRM'ga yozmaydi). */
 function testTelegram() {
   const ok = tg_({
     name: "Test Grano", phone: "+998900000000", region: "Toshkent shahri", family: "3–4 kishi",
@@ -401,14 +406,8 @@ function resendFromGmail() {
     const name = get("Ism");
     if (/^test/i.test(name)) { done.push(id); skipped++; return; }
     const when = Utilities.formatDate(m.getDate(), TZ, "dd.MM.yyyy HH:mm");
-    const text = [
-      "♻️ amoCRM'ga TUSHMAGAN LID — " + BRAND,
-      "🕒 " + when + " (Toshkent)",
-      "👤 " + name,
-      "📞 " + get("Telefon"),
-      "📍 " + get("Hudud"),
-      "📣 " + get("Manba").replace(BRAND + " | Sayt — ", "") + (get("utm_content") !== "-" ? " · " + get("utm_content") : "")
-    ].join("\n") + "\n\n— Batafsil —\n" + body;
+    const text = "♻️ Kechikkan ariza · " + when + "\n" +
+      tgText_(name, get("Telefon"), get("Hudud"), get("Oila"), get("Maqsad")).replace(/^🆕 Yangi ariza\n/, "");
     let ok = false;
     tgChats_().forEach(c => { try { tgSend_(c, text); ok = true; } catch (e) { Logger.log("Xato: " + e.message); } });
     if (!ok) return;

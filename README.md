@@ -116,7 +116,7 @@ Shunda har bir lidda qaysi kampaniya, guruh, reklama va joylashuvdan kelgani ko'
 - Tekshirish: Events Manager → **Тестовые события**dagi kodni `TEST_EVENT_CODE`ga qo'yib, `testCapi` ni ishga tushiring. Ishlagach kodni bo'sh qoldiring.
 
 ### 5.6. Telegram guruhga lidlar
-Apps Script har bir lidni Telegram guruhga ham yuboradi (amoCRM ishlasa ham, ishlamasa ham). Xabarda amoCRM holati ko'rinadi: ✅ tushdi yoki ⚠️ tushmadi. Bot tokeni saytda emas, faqat Apps Script'da saqlanadi.
+Apps Script har bir lidni Telegram guruhga ham yuboradi (amoCRM ishlasa ham, ishlamasa ham). Xabar telefonda scroll qilmasdan o'qiladigan qisqa ko'rinishda: ism, telefon, maqsad, oila va hudud. Manba, UTM, havolalar va boshqa texnik ma'lumotlar faqat amoCRM izohida qoladi. amoCRM'ga tushmasa, xabar oxirida ⚠️ belgisi chiqadi. Bot tokeni saytda emas, faqat Apps Script'da saqlanadi.
 
 1. Telegram'da **@BotFather** → `/newbot` → nom bering → bergan tokenni nusxalang.
 2. Telegram guruh yarating (yoki borini oling), botni guruhga **a'zo qilib qo'shing**, guruhga `/start@bot_nomi` yozing.
