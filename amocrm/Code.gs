@@ -88,7 +88,7 @@ function capi_(l) {
   const fn = String(l.name || "").trim().split(/\s+/)[0].toLowerCase();
   const ln = String(l.name || "").trim().split(/\s+/).slice(1).join(" ").toLowerCase();
   const ct = norm_(String(l.region || "").replace(/ (shahri|viloyati)$/i, "")).replace(/ /g, "");
-  const ud = { country: [sha_("uz")] };
+  const ud = { country: [sha_(String(l.country || "uz").toLowerCase())] };
   if (ph) { ud.ph = [sha_(ph)]; ud.external_id = [sha_(ph)]; }
   if (fn) ud.fn = [sha_(fn)];
   if (ln) ud.ln = [sha_(ln)];
@@ -156,10 +156,11 @@ function toAmo_(l) {
   const tags = [];
   if (paid_(u)) tags.push("target");
   tags.push("Sayt", BRAND);
+  if (kz_(l)) tags.push("KZ");
   if (l.lang) tags.push(String(l.lang).toUpperCase());
   if (u.placement) tags.push(String(u.placement).slice(0, 40));
 
-  const title = BRAND + " | Sayt — " + l.name + (l.region ? " (" + l.region + ")" : "");
+  const title = BRAND + (kz_(l) ? " KZ" : "") + " | Sayt — " + l.name + (l.region ? " (" + l.region + ")" : "");
   const leadObj = { name: title.slice(0, 250), _embedded: { tags: tags.map(n => ({ name: n })) } };
   const fields = fields_(l, u, ch);
   const page = String(l.page || "https://elmun-technologies.github.io/grano/");
@@ -325,9 +326,12 @@ function tgSend_(chat, text) {
   return r;
 }
 
+/* Qozog'iston sahifasidan (grano/kz/) kelgan lid */
+function kz_(l) { return String(l.country || "").toUpperCase() === "KZ"; }
+
 function tg_(l, amoId, amoErr) {
   if (!cfg_("TG_TOKEN", TG_TOKEN) || !tgChats_().length) return false;
-  const text = tgText_(l.name, l.phone, l.region, l.family, l.goal) +
+  const text = (kz_(l) ? "🇰🇿 QOZOG'ISTON\n" : "") + tgText_(l.name, l.phone, l.region, l.family, l.goal) +
     (amoId ? "" : "\n\n⚠️ amoCRM'ga tushmadi. Shu yerdan ishlang!");
   let sent = 0;
   tgChats_().forEach(c => { try { tgSend_(c, text); sent++; } catch (e) { console.warn(e.message); } });
