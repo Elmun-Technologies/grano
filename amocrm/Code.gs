@@ -4,7 +4,6 @@
  * Tokenlarni ikki joydan biriga qo'yish mumkin:
  *  1) pastdagi qatorlarga, yoki
  *  2) (tavsiya) ⚙ Настройки проекта → Свойства скрипта: TOKEN, CAPI_TOKEN, TG_TOKEN, TG_CHAT, TEST_EVENT_CODE.
- *     Qozog'iston (alohida BM): KZ_PIXEL_ID, KZ_CAPI_TOKEN.
  *     Shunda kodni yangilaganda tokenlarni qayta kiritish shart emas.
  */
 
@@ -82,17 +81,14 @@ function doPost(e) {
 
 /* ---------- Facebook Conversions API: "Lead" hodisasi serverdan (pixel bilan bir xil event_id — ikki marta sanalmaydi) ---------- */
 function capi_(l) {
-  // Qozog'iston alohida BM va pikselda: Свойства скрипта → KZ_PIXEL_ID, KZ_CAPI_TOKEN. Ular bo'lmasa KZ lid Facebookka yuborilmaydi.
-  const isKz = kz_(l);
-  const pixel = isKz ? cfg_("KZ_PIXEL_ID", "") : PIXEL_ID;
-  const tok = isKz ? cfg_("KZ_CAPI_TOKEN", "") : cfg_("CAPI_TOKEN", CAPI_TOKEN);
-  if (!tok || !pixel) return null;
+  const tok = cfg_("CAPI_TOKEN", CAPI_TOKEN);
+  if (!tok || !PIXEL_ID) return null;
   const u = ad_(l);
   const ph = String(l.phone || "").replace(/\D/g, "");
   const fn = String(l.name || "").trim().split(/\s+/)[0].toLowerCase();
   const ln = String(l.name || "").trim().split(/\s+/).slice(1).join(" ").toLowerCase();
   const ct = norm_(String(l.region || "").replace(/ (shahri|viloyati)$/i, "")).replace(/ /g, "");
-  const ud = { country: [sha_(String(l.country || "uz").toLowerCase())] };
+  const ud = { country: [sha_("uz")] };
   if (ph) { ud.ph = [sha_(ph)]; ud.external_id = [sha_(ph)]; }
   if (fn) ud.fn = [sha_(fn)];
   if (ln) ud.ln = [sha_(ln)];
@@ -113,7 +109,7 @@ function capi_(l) {
   const body = { data: [ev] };
   const test = cfg_("TEST_EVENT_CODE", TEST_EVENT_CODE);
   if (test) body.test_event_code = test;
-  const res = UrlFetchApp.fetch("https://graph.facebook.com/v24.0/" + pixel + "/events?access_token=" + encodeURIComponent(tok), {
+  const res = UrlFetchApp.fetch("https://graph.facebook.com/v24.0/" + PIXEL_ID + "/events?access_token=" + encodeURIComponent(tok), {
     method: "post", contentType: "application/json", payload: JSON.stringify(body), muteHttpExceptions: true
   });
   const code = res.getResponseCode();
@@ -160,11 +156,10 @@ function toAmo_(l) {
   const tags = [];
   if (paid_(u)) tags.push("target");
   tags.push("Sayt", BRAND);
-  if (kz_(l)) tags.push("KZ");
   if (l.lang) tags.push(String(l.lang).toUpperCase());
   if (u.placement) tags.push(String(u.placement).slice(0, 40));
 
-  const title = BRAND + (kz_(l) ? " KZ" : "") + " | Sayt — " + l.name + (l.region ? " (" + l.region + ")" : "");
+  const title = BRAND + " | Sayt — " + l.name + (l.region ? " (" + l.region + ")" : "");
   const leadObj = { name: title.slice(0, 250), _embedded: { tags: tags.map(n => ({ name: n })) } };
   const fields = fields_(l, u, ch);
   const page = String(l.page || "https://elmun-technologies.github.io/grano/");
@@ -330,12 +325,9 @@ function tgSend_(chat, text) {
   return r;
 }
 
-/* Qozog'iston sahifasidan (grano/kz/) kelgan lid */
-function kz_(l) { return String(l.country || "").toUpperCase() === "KZ"; }
-
 function tg_(l, amoId, amoErr) {
   if (!cfg_("TG_TOKEN", TG_TOKEN) || !tgChats_().length) return false;
-  const text = (kz_(l) ? "🇰🇿 QOZOG'ISTON\n" : "") + tgText_(l.name, l.phone, l.region, l.family, l.goal) +
+  const text = tgText_(l.name, l.phone, l.region, l.family, l.goal) +
     (amoId ? "" : "\n\n⚠️ amoCRM'ga tushmadi. Shu yerdan ishlang!");
   let sent = 0;
   tgChats_().forEach(c => { try { tgSend_(c, text); sent++; } catch (e) { console.warn(e.message); } });
