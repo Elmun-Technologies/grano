@@ -156,11 +156,15 @@ footer .page{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 @media (min-width:860px){footer{padding-bottom:36px}}
 
 /* mobile bar */
+.fin .con a{white-space:nowrap}
+@media (max-width:480px){.fin .con{grid-template-columns:1.3fr 1fr}.fin .con a{font-size:14px;padding:14px 8px;gap:7px}}
 .mbar{position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:30;display:flex;gap:8px;transform:translateY(150%);transition:transform .3s}
 .mbar.on{transform:none}
 .mbar .btn{flex:1}
 .mbar .sq{flex:none;width:62px;height:62px;padding:0;justify-content:center;background:var(--sky);color:#111}
 .mbar .sq svg{width:22px;height:22px}
+.mbar .sq.wa{background:#25D366;color:#fff}
+.mbar .sq.wa svg{width:27px;height:27px}
 @media (min-width:860px){.mbar{display:none}}
 
 /* reveal */
@@ -217,6 +221,8 @@ footer .page{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .ok .ck{width:64px;height:64px;border-radius:50%;background:var(--sky);display:grid;place-items:center}
 .ok p{color:var(--mute)}
 .ok .tel{font-size:24px;font-weight:600;text-decoration:none}
+.ok .okwa{background:#25D366;color:#fff;gap:10px;justify-content:center;padding:0 26px;min-height:54px;margin-top:4px}
+.ok .okwa svg{width:22px;height:22px}
 .ok .rs{border:0;background:none;color:var(--mute);text-decoration:underline;font-size:14px}
 .vm{align-items:center}
 .vm .fr{width:min(92vw,420px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000}
@@ -348,6 +354,7 @@ footer .page{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 <div class="mbar" id="mbar">
   <a class="btn" href="#" data-open data-src="mbar"><span data-t="cta">Бағасын білу</span><span class="ar"><svg><use href="#i-ar"/></svg></span></a>
+  <a class="btn sq wa js-wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp" hidden><svg><use href="#i-wa"/></svg></a>
   <a class="btn sq js-tel3" href="#" aria-label="Call" hidden><svg><use href="#i-tel"/></svg></a>
 </div>
 
@@ -363,8 +370,8 @@ footer .page{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 {
 /* ====== SOZLAMALAR ====== */
 const CFG = {
-  phone: "",          // KZ raqami, masalan "+77011234567" (bo'sh bo'lsa telefon tugmalari ko'rinmaydi)
-  whatsapp: "",       // WhatsApp, masalan "+77011234567"
+  phone: "+77010740077",          // KZ raqami, masalan "+77011234567" (bo'sh bo'lsa telefon tugmalari ko'rinmaydi)
+  whatsapp: "+77010740077",       // WhatsApp, masalan "+77011234567"
   instagram: "https://instagram.com/granohydrogen.kz",
   webhook: "https://script.google.com/macros/s/AKfycbw3I4k8wqpuH5eyfW2xkNYdcGtXEYAIA2DgimhyxrRqPOhg-17-1SGvS-YXn7Hr9HBB/exec",
   country: "KZ",
@@ -447,6 +454,7 @@ function setLang(l, user) {
   $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
   if (user) ls.set("grano_kz_lang", l);
   if ($("#modal").classList.contains("open")) render();
+  setWa();
   drawVideos();
 }
 $$("[data-lang]").forEach(b => b.addEventListener("click", () => { if (b.dataset.lang !== lang) { setLang(b.dataset.lang, true); track("LangSwitch", { lang }); } }));
@@ -458,7 +466,10 @@ if (telDigits) {
   $$(".js-tel, .js-tel3").forEach(a => { a.href = "tel:+" + telDigits; a.hidden = false; });
   $(".js-tel span").textContent = pretty(telDigits);
 }
-if (CFG.whatsapp) $$(".js-wa").forEach(a => { a.href = "https://wa.me/" + CFG.whatsapp.replace(/\D/g, ""); a.hidden = false; });
+/* WhatsApp: xabar matni sayt tiliga qarab tayyor chiqadi */
+const waUrl = () => "https://wa.me/" + CFG.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(lang === "ru" ? "Здравствуйте! Хочу узнать цену Grano Hydrogen." : "Сәлеметсіз бе! Grano Hydrogen бағасын білгім келеді.");
+function setWa() { if (CFG.whatsapp) $$(".js-wa").forEach(a => { a.href = waUrl(); a.hidden = false; }); }
+setWa();
 
 /* ---------- reklama ma'lumotlari ---------- */
 const utm = {};
@@ -550,6 +561,7 @@ function view() {
   if (S.sent) return `<div class="ok" role="status"><span class="ck"><svg width="28" height="28" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="#111114" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     <h3 class="qt" id="qt" tabindex="-1">${esc(t.thanks(S.name))}</h3><p>${esc(t.okP)}</p>
     ${telDigits ? `<p>${esc(t.callQ)}</p><a class="tel" href="tel:+${telDigits}">${pretty(telDigits)}</a>` : ""}
+    ${CFG.whatsapp ? `<a class="btn okwa" href="${esc(waUrl())}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>` : ""}
     <button type="button" class="rs" data-reset>${esc(t.reset)}</button></div>`;
   const head = `<div class="qh"><span>${st < 3 ? t.step(st + 1) : t.last}</span>${st > 0 ? `<button type="button" class="qb" data-back aria-label="←">${back}</button>` : `<span>${t.sec}</span>`}</div>
     <div class="prog" aria-hidden="true">${[0, 1, 2, 3].map(i => `<i class="${i <= st ? "on" : ""}"></i>`).join("")}</div>`;
