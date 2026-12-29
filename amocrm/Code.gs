@@ -4,6 +4,7 @@
  * Tokenlarni ikki joydan biriga qo'yish mumkin:
  *  1) pastdagi qatorlarga, yoki
  *  2) (tavsiya) ⚙ Настройки проекта → Свойства скрипта: TOKEN, CAPI_TOKEN, TG_TOKEN, TG_CHAT, TEST_EVENT_CODE.
+ *     Qozog'iston (alohida BM): KZ_PIXEL_ID, KZ_CAPI_TOKEN.
  *     Shunda kodni yangilaganda tokenlarni qayta kiritish shart emas.
  */
 
@@ -81,8 +82,11 @@ function doPost(e) {
 
 /* ---------- Facebook Conversions API: "Lead" hodisasi serverdan (pixel bilan bir xil event_id — ikki marta sanalmaydi) ---------- */
 function capi_(l) {
-  const tok = cfg_("CAPI_TOKEN", CAPI_TOKEN);
-  if (!tok || !PIXEL_ID) return null;
+  // Qozog'iston alohida BM va pikselda: Свойства скрипта → KZ_PIXEL_ID, KZ_CAPI_TOKEN. Ular bo'lmasa KZ lid Facebookka yuborilmaydi.
+  const isKz = kz_(l);
+  const pixel = isKz ? cfg_("KZ_PIXEL_ID", "") : PIXEL_ID;
+  const tok = isKz ? cfg_("KZ_CAPI_TOKEN", "") : cfg_("CAPI_TOKEN", CAPI_TOKEN);
+  if (!tok || !pixel) return null;
   const u = ad_(l);
   const ph = String(l.phone || "").replace(/\D/g, "");
   const fn = String(l.name || "").trim().split(/\s+/)[0].toLowerCase();
@@ -109,7 +113,7 @@ function capi_(l) {
   const body = { data: [ev] };
   const test = cfg_("TEST_EVENT_CODE", TEST_EVENT_CODE);
   if (test) body.test_event_code = test;
-  const res = UrlFetchApp.fetch("https://graph.facebook.com/v24.0/" + PIXEL_ID + "/events?access_token=" + encodeURIComponent(tok), {
+  const res = UrlFetchApp.fetch("https://graph.facebook.com/v24.0/" + pixel + "/events?access_token=" + encodeURIComponent(tok), {
     method: "post", contentType: "application/json", payload: JSON.stringify(body), muteHttpExceptions: true
   });
   const code = res.getResponseCode();
